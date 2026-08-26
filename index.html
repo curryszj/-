@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>百度智能云视角下智能家居行业机会分析</title>
+<style>
+:root {
+  --color-bg: #ffffff;
+  --color-bg-soft: #f7f9fc;
+  --color-bg-card: #ffffff;
+  --color-text: #1f2328;
+  --color-text-soft: #57606a;
+  --color-text-muted: #8c959f;
+  --color-primary: #1a73e8;
+  --color-primary-soft: #e8f0fe;
+  --color-primary-dark: #1557b0;
+  --color-accent: #f59e0b;
+  --color-border: #e4e7eb;
+  --color-border-strong: #d1d5da;
+  --color-table-head: #1a73e8;
+  --color-table-alt: #f7f9fc;
+  --color-quote-bar: #1a73e8;
+  --color-shadow: rgba(15, 23, 42, 0.06);
+  --nav-width: 280px;
+  --content-max: 920px;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0d1117;
+  --color-bg-soft: #161b22;
+  --color-bg-card: #161b22;
+  --color-text: #e6edf3;
+  --color-text-soft: #b1bac4;
+  --color-text-muted: #768390;
+  --color-primary: #58a6ff;
+  --color-primary-soft: #1f6feb33;
+  --color-primary-dark: #79c0ff;
+  --color-border: #30363d;
+  --color-border-strong: #444c56;
+  --color-table-head: #1f6feb;
+  --color-table-alt: #1c2128;
+  --color-shadow: rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* 顶部条 */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px; padding: 0 28px; max-width: 1600px; margin: 0 auto;
+}
+.topbar-left { font-weight: 600; font-size: 14px; color: var(--color-text); }
+.topbar-right { display: flex; gap: 8px; }
+.theme-toggle, .back-to-top {
+  border: 1px solid var(--color-border); background: var(--color-bg-soft);
+  width: 36px; height: 36px; border-radius: 8px; cursor: pointer;
+  font-size: 16px; transition: all 0.2s; color: var(--color-text);
+}
+.theme-toggle:hover, .back-to-top:hover {
+  background: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary);
+}
+.progress-bar { height: 2px; background: var(--color-bg-soft); }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--color-primary), var(--color-accent)); width: 0; transition: width 0.1s; }
+
+/* 侧边栏 */
+.side-nav {
+  position: fixed; top: 58px; left: 0; bottom: 0; width: var(--nav-width);
+  background: var(--color-bg-soft); border-right: 1px solid var(--color-border);
+  overflow-y: auto; z-index: 50;
+  transition: transform 0.3s;
+}
+.nav-inner { padding: 24px 16px 80px; }
+.nav-brand {
+  padding: 12px 16px 18px; border-bottom: 1px solid var(--color-border); margin-bottom: 16px;
+}
+.brand-line { width: 32px; height: 3px; background: var(--color-primary); border-radius: 2px; margin-bottom: 10px; }
+.brand-text { font-weight: 700; font-size: 14px; color: var(--color-text); line-height: 1.5; }
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin: 0; }
+.nav-list a {
+  display: block; padding: 7px 14px; color: var(--color-text-soft);
+  text-decoration: none; border-left: 2px solid transparent;
+  font-size: 13px; line-height: 1.5; transition: all 0.15s;
+  border-radius: 0 6px 6px 0;
+}
+.nav-h2 a {
+  font-weight: 600; color: var(--color-text); padding-left: 14px; margin-top: 12px;
+  font-size: 13.5px;
+}
+.nav-h2:first-child a { margin-top: 0; }
+.nav-h3 a { font-size: 12.5px; padding-left: 28px; color: var(--color-text-soft); }
+.nav-list a:hover {
+  background: var(--color-primary-soft); color: var(--color-primary); border-left-color: var(--color-primary);
+}
+.nav-footer {
+  margin-top: 24px; padding: 12px 16px; border-top: 1px solid var(--color-border);
+  font-size: 11px; color: var(--color-text-muted); line-height: 1.6;
+}
+
+/* 主内容 */
+main {
+  margin-left: var(--nav-width);
+  padding: 78px 32px 60px;
+  min-height: 100vh;
+}
+.content {
+  max-width: var(--content-max); margin: 0 auto;
+}
+
+/* 封面 */
+.cover {
+  min-height: calc(100vh - 80px);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  margin-bottom: 40px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1a73e8 0%, #4285f4 50%, #34a853 100%);
+  color: white;
+}
+[data-theme="dark"] .cover {
+  background: linear-gradient(135deg, #0d47a1 0%, #1a237e 50%, #004d40 100%);
+}
+.cover-deco {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1), transparent 50%);
+}
+.cover-inner { position: relative; text-align: center; padding: 80px 40px; max-width: 760px; }
+.cover-tag {
+  display: inline-block; padding: 6px 16px; border-radius: 999px;
+  background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+  font-size: 13px; letter-spacing: 2px; margin-bottom: 28px;
+}
+.cover-title {
+  font-size: 56px; font-weight: 800; line-height: 1.2; margin: 0 0 16px;
+  letter-spacing: -1px;
+}
+.cover-sub {
+  font-size: 18px; font-weight: 300; opacity: 0.9; margin-bottom: 48px;
+}
+.cover-meta {
+  display: flex; flex-direction: column; gap: 12px;
+  background: rgba(255,255,255,0.12); padding: 20px 28px; border-radius: 12px;
+  backdrop-filter: blur(8px); margin-bottom: 36px;
+  text-align: left;
+}
+.meta-item { display: flex; gap: 12px; font-size: 13.5px; align-items: baseline; }
+.meta-label {
+  flex-shrink: 0; width: 72px; opacity: 0.7; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.meta-value { font-weight: 500; }
+.cover-toc-hint {
+  font-size: 12px; opacity: 0.7; letter-spacing: 0.5px;
+}
+
+/* 章节 */
+.chapter {
+  margin: 60px 0 40px;
+  padding-top: 20px;
+}
+.chapter-num {
+  font-size: 13px; font-weight: 600; color: var(--color-primary);
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px;
+}
+.chapter-title {
+  font-size: 32px; font-weight: 700; margin: 0 0 16px;
+  color: var(--color-text); letter-spacing: -0.5px;
+  border-bottom: 3px solid var(--color-primary);
+  padding-bottom: 12px; display: inline-block;
+}
+.sub-section { margin: 36px 0 20px; scroll-margin-top: 80px; }
+.sub-title {
+  font-size: 20px; font-weight: 700; margin: 0 0 14px;
+  color: var(--color-text); position: relative; padding-left: 14px;
+}
+.sub-title::before {
+  content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
+  width: 4px; background: var(--color-primary); border-radius: 2px;
+}
+
+/* 段落 */
+p {
+  margin: 14px 0; color: var(--color-text);
+  text-align: justify;
+}
+strong { color: var(--color-primary-dark); font-weight: 600; }
+[data-theme="dark"] strong { color: var(--color-primary-dark); }
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  background: var(--color-bg-soft); padding: 2px 6px; border-radius: 4px;
+  font-family: "SF Mono", Consolas, Menlo, monospace; font-size: 13px;
+}
+
+/* 引用 */
+.quote {
+  margin: 18px 0; padding: 12px 18px;
+  border-left: 4px solid var(--color-quote-bar);
+  background: var(--color-primary-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--color-text-soft);
+  font-size: 14px;
+}
+.quote p { margin: 0; }
+
+/* 列表 */
+.report-list { margin: 14px 0; padding-left: 26px; }
+.report-list li { margin: 6px 0; line-height: 1.75; }
+.report-list li::marker { color: var(--color-primary); font-weight: 700; }
+.report-list.ordered li::marker { color: var(--color-primary); }
+
+/* 表格 */
+.table-wrap {
+  margin: 22px 0; overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  border: 1px solid var(--color-border);
+}
+.report-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+  background: var(--color-bg-card);
+}
+.report-table th {
+  background: var(--color-table-head); color: white;
+  padding: 12px 14px; text-align: left; font-weight: 600;
+  font-size: 13px; letter-spacing: 0.3px; white-space: nowrap;
+  border-bottom: 2px solid var(--color-primary-dark);
+}
+.report-table td {
+  padding: 11px 14px; border-bottom: 1px solid var(--color-border);
+  vertical-align: top; line-height: 1.6;
+}
+.report-table tbody tr.alt { background: var(--color-table-alt); }
+.report-table tbody tr:hover { background: var(--color-primary-soft); transition: background 0.15s; }
+.report-table tbody tr:last-child td { border-bottom: none; }
+
+/* 分隔线 */
+.divider {
+  border: none; height: 1px; background: var(--color-border);
+  margin: 32px 0;
+}
+
+/* 页脚 */
+.report-footer {
+  margin: 80px 0 0; padding: 32px 0 24px;
+  border-top: 1px solid var(--color-border);
+  text-align: center; color: var(--color-text-muted);
+  font-size: 12.5px; line-height: 1.8;
+}
+.footer-meta { margin-top: 8px; font-size: 11.5px; }
+
+/* 响应式 */
+@media (max-width: 1024px) {
+  :root { --nav-width: 0px; }
+  .side-nav { transform: translateX(-100%); }
+  .side-nav.open { transform: translateX(0); box-shadow: 4px 0 20px var(--color-shadow); }
+  main { margin-left: 0; padding: 70px 20px 40px; }
+  .cover-title { font-size: 36px; }
+  .chapter-title { font-size: 24px; }
+}
+
+@media print {
+  .topbar, .side-nav, .back-to-top { display: none; }
+  main { margin-left: 0; padding: 0; }
+  .cover { min-height: auto; padding: 40px 0; page-break-after: always; }
+  .chapter { page-break-before: always; }
+  .report-table { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">📘 百度智能云 · 智能家居行业机会分析</div>
+    <div class="topbar-right">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">🌗</button>
+      <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="返回顶部">↑</button>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<nav class="side-nav"><div class="nav-inner">
+<div class="nav-brand">
+<div class="brand-line"></div>
+<div class="brand-text">百度智能云<br>智能家居行业机会分析</div>
+</div>
+<ul class="nav-list">
+<li class="nav-h2"><a href="#chapter-1">1. 智能家居产业概览</a></li>
+<li class="nav-h3"><a href="#section-1-1">1.1 智能家居行业现状与发展趋势</a></li>
+<li class="nav-h3"><a href="#section-1-2">1.2 智能家居产业链与市场参与者</a></li>
+<li class="nav-h3"><a href="#section-1-3">1.3 行业核心痛点与百度智能云机会</a></li>
+<li class="nav-h3"><a href="#section-1-4">1.4 百度智能云相关产品能力矩阵</a></li>
+<li class="nav-h3"><a href="#section-1-5">1.5 客户机会权重评分模型</a></li>
+<li class="nav-h2"><a href="#chapter-2">2. 智能家居应用场景：全屋智能</a></li>
+<li class="nav-h3"><a href="#section-2-1">2.1 全屋智能场景概述</a></li>
+<li class="nav-h3"><a href="#section-2-2">2.2 主要设备、关键技术与应用模式</a></li>
+<li class="nav-h3"><a href="#section-2-3">2.3 全屋智能核心痛点</a></li>
+<li class="nav-h3"><a href="#section-2-4">2.4 百度智能云机会点与产品切入</a></li>
+<li class="nav-h3"><a href="#section-2-5">2.5 客户机会评分与切入建议</a></li>
+<li class="nav-h2"><a href="#chapter-3">3. 智能家居应用场景：智慧客厅</a></li>
+<li class="nav-h3"><a href="#section-3-1">3.1 智慧客厅场景概述</a></li>
+<li class="nav-h3"><a href="#section-3-2">3.2 主要设备、关键技术与应用模式</a></li>
+<li class="nav-h3"><a href="#section-3-3">3.3 智慧客厅核心痛点</a></li>
+<li class="nav-h3"><a href="#section-3-4">3.4 百度智能云机会点与产品切入</a></li>
+<li class="nav-h3"><a href="#section-3-5">3.5 客户机会评分与切入建议</a></li>
+<li class="nav-h2"><a href="#chapter-4">4. 智能家居应用场景：智慧卧室</a></li>
+<li class="nav-h3"><a href="#section-4-1">4.1 智慧卧室场景概述</a></li>
+<li class="nav-h3"><a href="#section-4-2">4.2 主要设备、关键技术与应用模式</a></li>
+<li class="nav-h3"><a href="#section-4-3">4.3 智慧卧室核心痛点</a></li>
+<li class="nav-h3"><a href="#section-4-4">4.4 百度智能云机会点与产品切入</a></li>
+<li class="nav-h3"><a href="#section-4-5">4.5 客户机会评分与切入建议</a></li>
+<li class="nav-h2"><a href="#chapter-5">5. 智能家居应用场景：智慧厨房</a></li>
+<li class="nav-h3"><a href="#section-5-1">5.1 智慧厨房场景概述</a></li>
+<li class="nav-h3"><a href="#section-5-2">5.2 主要设备、关键技术与应用模式</a></li>
+<li class="nav-h3"><a href="#section-5-3">5.3 智慧厨房核心痛点</a></li>
+<li class="nav-h3"><a href="#section-5-4">5.4 百度智能云机会点与产品切入</a></li>
+<li class="nav-h3"><a href="#section-5-5">5.5 客户机会评分与切入建议</a></li>
+<li class="nav-h2"><a href="#chapter-6">6. 智能家居应用场景：智慧卫浴</a></li>
+<li class="nav-h3"><a href="#section-6-1">6.1 智慧卫浴场景概述</a></li>
+<li class="nav-h3"><a href="#section-6-2">6.2 主要设备、关键技术与应用模式</a></li>
+<li class="nav-h3"><a href="#section-6-3">6.3 智慧卫浴核心痛点</a></li>
+<li class="nav-h3"><a href="#section-6-4">6.4 百度智能云机会点与产品切入</a></li>
+<li class="nav-h3"><a href="#section-6-5">6.5 客户机会评分与切入建议</a></li>
+<li class="nav-h2"><a href="#chapter-7">7. 智能家居应用场景：智慧阳台</a></li>
+<li class="nav-h3"><a href="#section-7-1">7.1 智慧阳台场景概述</a></li>
+<li class="nav-h3"><a href="#section-7-2">7.2 主要设备、关键技术与应用模式</a></li>
+<li class="nav-h3"><a href="#section-7-3">7.3 智慧阳台核心痛点</a></li>
+<li class="nav-h3"><a href="#section-7-4">7.4 百度智能云机会点与产品切入</a></li>
+<li class="nav-h3"><a href="#section-7-5">7.5 客户机会评分与切入建议</a></li>
+<li class="nav-h2"><a href="#chapter-8">8. 百度智能云智能家居行业销售策略总结</a></li>
+<li class="nav-h3"><a href="#section-8-1">8.1 场景机会综合评估</a></li>
+<li class="nav-h3"><a href="#section-8-2">8.2 重点客户评分与分层</a></li>
+<li class="nav-h3"><a href="#section-8-3">8.3 百度智能云重点解决方案</a></li>
+<li class="nav-h3"><a href="#section-8-4">8.4 客户拓展与项目推进路径</a></li>
+<li class="nav-h3"><a href="#section-8-5">8.5 关键风险与产品边界</a></li>
+<li class="nav-h2"><a href="#chapter-9">9. 参考资料</a></li>
+</ul>
+<div class="nav-footer">作者：孙智骏<br>2026-08-26</div>
+</div></nav>
+<main>
+  <div class="content">
+    
+<section class="cover">
+  <div class="cover-deco"></div>
+  <div class="cover-inner">
+    <div class="cover-tag">行业机会分析 · 销售视角</div>
+    <h1 class="cover-title">智能家居行业<br>机会分析报告</h1>
+    <div class="cover-sub">—— 客户机会 × 百度智能云产品组合</div>
+    <div class="cover-meta">
+      <div class="meta-item"><span class="meta-label">作者</span><span class="meta-value">孙智骏</span></div>
+      <div class="meta-item"><span class="meta-label">报告日期</span><span class="meta-value">2026 年 8 月 26 日</span></div>
+      <div class="meta-item"><span class="meta-label">数据基础</span><span class="meta-value">头豹研究院 · 百度智能云产品大全 · 产业图谱企业分类表</span></div>
+    </div>
+    <div class="cover-toc-hint">← 左侧导航快速跳转 / 顶部 ☀ 切换深色模式 / ↑ 返回顶部</div>
+  </div>
+</section>
+
+    <hr class="divider">
+<section id="chapter-1" class="chapter"><div class="chapter-num">第 1 章</div><h2 class="chapter-title">1. 智能家居产业概览</h2></section>
+<section id="section-1-1" class="sub-section"><h3 class="sub-title">1.1 智能家居行业现状与发展趋势</h3></section>
+<p><strong>行业总体进入"全屋智能"加速期，但仍未到成熟期。</strong> 中国智能家居市场规模在 2024 年处于 7,850–10,110 亿元区间（中投产业研究院、中国报告大厅口径不同——主要因是否包含家电、家庭娱乐等口径差异），同比增长 18%–19%；多家机构预测 2025 年将突破 8,000–12,000 亿元，年复合增长率维持在 18% 左右。其中<strong>全屋智能细分市场</strong> 2024 年规模约 2,224 亿元，占整体智能家居市场约 22%，预测 2030 年突破 4,400 亿元，CAGR 10.3%（前瞻产业研究院）。IDC 数据显示 2024 年中国全屋智能市场出货量同比增长 26.5%，是少数仍能维持 25%+ 高增速的智能终端赛道。</p>
+<p><strong>渗透率呈现"单品高、整体低"的断层结构。</strong> 智能空调家庭渗透率 68%，智能洗衣机 52%，智能冰箱 45%，智能门锁 38%，智能摄像头 29%（工信部消费品工业司、中国家用电器研究院，2024）。但具备联动能力的智能家居整体家庭渗透率约 65%，<strong>一线城市约 42%</strong>；而真正做到"全屋一套系统打通"的不到 25%。下沉市场反而增速更快——三四线城市及县域销售额同比 +28%，新增需求占比 48%（中国报告大厅）。</p>
+<p><strong>用户认知与互联互通是当前最大瓶颈。</strong> 调研显示超 60% 用户对"全屋智能"缺乏系统认知，80% 用户尚未形成明确购买决策；不同品牌设备<strong>互联互通率不足 50%</strong>，导致行业平均退货率达 15%（中国报告大厅《2025-2030 年中国智能家居行业发展趋势及竞争策略研究报告》）。这是过去十年"以生态闭环对抗开放"路线留下的后遗症，也是 2026 年国家标准落地的最直接驱动力。</p>
+<p><strong>政策与标准密集落地，进入规范化拐点。</strong> 2024 年 7 月 1 日，工信部首项跨平台互通行业标准 YD/T 4657-2024《移动互联网+智能家居系统 跨平台接入认证技术要求》正式实施；2025 年 11 月 1 日，三项家庭安防监控标准（YD/T 6477/6478/6479-2025）同步实施；<strong>2026 年 3 月 1 日，GB/T 46455-2025《智能家居互联互通标准》及配套 4 项国标将正式实施</strong>，将首次把智能家电应用场景划分为 L1–L5 五个智能等级（GB/T 46505.1-2025），实现方式分为单机、联动、系统三种。这是行业从"单品智能野蛮生长"切换到"全屋智能规范化"的关键节点。</p>
+<p><strong>技术演进出现三条主线：</strong></p>
+<ol class="report-list ordered">
+<li><strong>交互无感化</strong>——从按键、App、语音，发展到毫米波雷达感知（跌倒/呼吸/睡眠监测）、计算机视觉行为识别、端到端语音大模型（百度千帆内置），无感交互成为衡量智能等级的关键。</li>
+<li><strong>AI Agent 化</strong>——大模型 + 智能体让"回家模式""睡眠模式"具备主动学习能力，从被动触发变为主动服务。文心大模型 / 千帆 Agent 平台是百度切入的核心抓手。</li>
+<li><strong>云边端一体化</strong>——家居场景对实时性、低成本、私密性要求高，云端大模型 + 边缘计算盒/一体机 + 端侧 MCU 的协同成为主流架构。百度一见·见微 / 见睿、磐玉边缘计算盒、千帆大模型一体机正好对应这条线。</li>
+</ol>
+<section id="section-1-2" class="sub-section"><h3 class="sub-title">1.2 智能家居产业链与市场参与者</h3></section>
+<p>产业链结构清晰分为三段。结合头豹研究院《智能家居产业图谱》及百度智能云销售视角，将其整理如下（具体企业来自《智能家居产业图谱企业分类表》）：</p>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>产业链环节</th>
+<th>一级分类</th>
+<th>细分类</th>
+<th>代表企业（图谱整理）</th>
+<th>百度智能云机会定位</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td><strong>上游·技术层</strong></td>
+<td>信息安全</td>
+<td>网络/数据安全</td>
+<td>中控·SUPCON、启明星辰、中电安科、六方云、天融信、威努特、奇安信</td>
+<td>安全大脑 / 智能风控 / 史宾格 / 数据保险箱</td>
+</tr>
+<tr class="alt">
+<td>上游·技术层</td>
+<td>物联网</td>
+<td>平台型 IoT</td>
+<td>阿里巴巴、腾讯、百度、中兴通讯、涂鸦智能、小米、华为</td>
+<td>物联网核心套件 IoT Core、天工边云融合物联网平台</td>
+</tr>
+<tr class="">
+<td>上游·技术层</td>
+<td>云计算</td>
+<td>IaaS/PaaS</td>
+<td>三大运营商云 + 华为云、腾讯云、京东云、金山云、阿里云、<strong>百度智能云</strong></td>
+<td>直接竞争对手，也是生态合作对象</td>
+</tr>
+<tr class="alt">
+<td>上游·技术层</td>
+<td>AI 语音</td>
+<td>ASR/TTS/对话</td>
+<td>声通科技、出门问问、思必驰、云知声、科大讯飞</td>
+<td>度家-AIOT 语音平台、智能语音、端到端语音大模型</td>
+</tr>
+<tr class="">
+<td>上游·技术层</td>
+<td>AI 视觉</td>
+<td>视觉算法</td>
+<td>云从科技、旷视科技、商汤科技、萤石、依图科技</td>
+<td>百度一见视觉智能体平台、图像识别、视频分析一体机</td>
+</tr>
+<tr class="alt">
+<td>上游·技术层</td>
+<td>电源及零部件</td>
+<td>电池/PCB/连接器</td>
+<td>欣旺达、华润微电子、立讯精密、京东方、德赛西威</td>
+<td>暂不在百度主战场</td>
+</tr>
+<tr class="">
+<td><strong>上游·元器件</strong></td>
+<td>传感器</td>
+<td>MEMS/光学</td>
+<td>歌尔微电子、豪威集团、美新半导体、汉威科技、华工科技</td>
+<td>时序时空数据库 TSDB、边缘计算单元（采集侧）</td>
+</tr>
+<tr class="alt">
+<td>上游·元器件</td>
+<td>处理芯片</td>
+<td>MCU/SoC</td>
+<td>英伟达、英特尔、高通、华为</td>
+<td>算力底座（GPU 云服务器 / 百度百舸）下游</td>
+</tr>
+<tr class="">
+<td><strong>上游·中间件</strong></td>
+<td>控制模块</td>
+<td>PLC/工控</td>
+<td>华为、和利时、汇川技术、中控技术</td>
+<td>间接机会（云上接入）</td>
+</tr>
+<tr class="alt">
+<td>上游·中间件</td>
+<td>通讯模块</td>
+<td>Wi-Fi/蓝牙/4G/5G</td>
+<td>TP-LINK、中兴通讯、有人物联网、必联电子、高新兴、广和通、雷赛智能、英威腾、新时达</td>
+<td>边缘计算节点、智算网络平台</td>
+</tr>
+<tr class="">
+<td><strong>中游·设备方</strong></td>
+<td>智能家电</td>
+<td>白电/厨电</td>
+<td>格力、方太、九阳、海信、美的、海尔、长虹、TCL</td>
+<td><strong>重点客户群</strong>（家电云、AIoT 升级）</td>
+</tr>
+<tr class="alt">
+<td>中游·设备方</td>
+<td>智能控制</td>
+<td>中控屏/网关</td>
+<td>天乔科技、视贝、LifeSmart 云起、控客、科力屋、河东电子</td>
+<td>重点客户群（云上接入）</td>
+</tr>
+<tr class="">
+<td>中游·设备方</td>
+<td>智能影音</td>
+<td>音箱/投影</td>
+<td>漫步者、音丽士、坚果投影、泊声、极米</td>
+<td>重点客户群（语音/内容）</td>
+</tr>
+<tr class="alt">
+<td>中游·设备方</td>
+<td>智能晾晒</td>
+<td>晾衣机</td>
+<td>晾霸、好太太、好易点、欧兰特</td>
+<td>智慧阳台</td>
+</tr>
+<tr class="">
+<td>中游·设备方</td>
+<td>智能卫浴</td>
+<td>马桶/浴缸</td>
+<td>箭牌卫浴、九牧、恒洁、惠达</td>
+<td>智慧卫浴</td>
+</tr>
+<tr class="alt">
+<td>中游·设备方</td>
+<td>智能门锁</td>
+<td>指纹/人脸锁</td>
+<td>亚太天能、必达、盼盼、凯迪仕</td>
+<td>智慧客厅</td>
+</tr>
+<tr class="">
+<td>中游·设备方</td>
+<td>智能照明</td>
+<td>灯具/开关</td>
+<td>雷士照明、飞利浦、西蒙电气、欧普照明、鸿雁、公牛</td>
+<td>全屋智能</td>
+</tr>
+<tr class="alt">
+<td>中游·设备方</td>
+<td>智能监控</td>
+<td>摄像头/NVR</td>
+<td>宇视科技、天地伟业、英飞拓、海康威视、大华股份、TP-LINK</td>
+<td>全屋智能（视觉 AI）</td>
+</tr>
+<tr class="">
+<td><strong>下游·专业渠道</strong></td>
+<td>地产开发商</td>
+<td>房地产</td>
+<td>招商蛇口、龙湖集团、保利发展、华润置地、绿城中国</td>
+<td><strong>重点客户群</strong>（全屋智能集采）</td>
+</tr>
+<tr class="alt">
+<td>下游·专业渠道</td>
+<td>家装建筑</td>
+<td>家装平台</td>
+<td>齐家网、生活家家居、土巴兔、星艺装饰、红蚂蚁装饰、金螳螂</td>
+<td>重点客户群（家装 + 全屋方案）</td>
+</tr>
+<tr class="">
+<td>下游·专业渠道</td>
+<td>全屋智能设计</td>
+<td>方案集成</td>
+<td>小米、华为、海尔、绿米 Aqara、美的、摩根智能、欧瑞博</td>
+<td><strong>核心战场</strong>（生态合作 + 算力后端）</td>
+</tr>
+<tr class="alt">
+<td>下游·专业渠道</td>
+<td>家装设计</td>
+<td>室内设计</td>
+<td>聚通装饰、金螳螂、图森、名雕装饰、东易日盛</td>
+<td>重点客户群</td>
+</tr>
+<tr class="">
+<td><strong>下游·经销渠道</strong></td>
+<td>家装卖场</td>
+<td>卖场</td>
+<td>月星家居、宜家、红星美凯龙、金海马家居、居然之家</td>
+<td>间接（品牌方入驻 + AI 营销）</td>
+</tr>
+<tr class="alt">
+<td>下游·经销渠道</td>
+<td>家电卖场</td>
+<td>卖场</td>
+<td>顺电、国美、沃尔玛、五星电器、苏宁易购、居然之家</td>
+<td>间接</td>
+</tr>
+<tr class="">
+<td>下游·经销渠道</td>
+<td>品牌官网 / 电商</td>
+<td>私域</td>
+<td>小米、TCL、海尔、美的、惠达、九牧、格力 / 天猫、抖音、淘宝、京东、拼多多</td>
+<td>智能客服、智能搜推、Hogee 数字员工</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键结构特征：</strong></p>
+<ul class="report-list">
+<li><strong>产业高度区域集聚</strong>：截至 2025 年 5 月底，全国智能家居相关企业存量突破 12.3 万家；广东 3.6 万余家（居首）、江苏 9,700+、山东 9,300+、浙江居前；第一梯队为广东、上海、北京、福建、四川、安徽、河南、湖北、湖南（头豹研究院）。</li>
+<li><strong>已从蓝海进入红海</strong>：2016 年融资峰值 201 起，2017 年融资金额峰值 244.5 亿元；2023–2024 年降至 35–41 起、35–40.8 亿元（IT 桔子、天眼查）。资本更倾向已具备规模的头部，传统家电巨头（美的、海尔、格力、海信、九阳、TCL、长虹）和科技生态（小米、华为、百度、阿里、腾讯）优势放大，中小企业生存空间被压缩。</li>
+<li><strong>百度智能云在图谱中的位置</strong>：被列入"云计算"细分类（与华为云、腾讯云、京东云、金山云、阿里云并列），同时百度在"物联网"细分类出现——是少数具备"云 + IoT"双重身份的玩家，这是后续客户切入的核心叙事抓手。</li>
+<li><strong>设备方中游是产业链价值高地</strong>：8 大细分类（家电/控制/影音/晾晒/卫浴/门锁/照明/监控）共约 50+ 家品牌，承担云上 AIoT 升级的"全栈需求"，是百度智能云最直接、最密集的客户群。</li>
+<li><strong>下游地产 / 全屋智能集成商是订单放大器</strong>：5 家头部地产 + 7 家全屋智能集成商 + 11 家家装/装饰企业，B 端集采单笔订单量级远大于 C 端零售。</li>
+</ul>
+<section id="section-1-3" class="sub-section"><h3 class="sub-title">1.3 行业核心痛点与百度智能云机会</h3></section>
+<p>从百度智能云销售视角看，行业痛点必须能直接映射到自家产品矩阵，下面 6 类痛点既能讲清楚行业问题，也对应百度能落地的产品组合。</p>
+<p><strong>痛点 1：设备品牌林立，互联互通率不足 50%，系统集成难。</strong></p>
+<ul class="report-list">
+<li>行业表现：用户在采购时极易陷入"东家买灯、西家买锁、南家买音箱"的拼接困境；地产开发商做精装交付时，要对接 8–15 家供应商，工期和售后成本极高。</li>
+<li>百度机会：以<strong>物联网核心套件 IoT Core</strong>、<strong>天工边云融合物联网平台</strong>为底座，提供跨品牌设备统一接入能力；搭配<strong>度家-AIOT 语音平台</strong>为设备厂商提供语音语义标准化接入；面向系统集成商，<strong>容器引擎 CCE</strong> + <strong>API 网关</strong> + <strong>微服务引擎</strong> 可快速搭建全屋中控 SaaS。</li>
+</ul>
+<p><strong>痛点 2：智能等级 L1–L5 推进滞后，"伪智能"盛行。</strong></p>
+<ul class="report-list">
+<li>行业表现：大量厂商仍停留在"App + 遥控"的 L1 阶段；做到多设备联动（L3）的不到 30%；做到基于 AI 主动服务的 L4–L5 凤毛麟角。GB/T 46505.1-2025 国标将首次官方分级，市场迎来一次"以认证倒逼升级"的窗口期。</li>
+<li>百度机会：<strong>百度千帆·大模型服务及 Agent 开发平台</strong>帮助设备厂商快速把 L1 升级到 L3/L4，<strong>智能体（DuClaw/秒哒/伐谋）</strong>为方案商提供主动服务编排能力；<strong>EasyDL / BML</strong> 让中小厂商零代码训练定制模型（如识别奶粉罐、识别跌倒姿势）。</li>
+</ul>
+<p><strong>痛点 3：用户认知不足（60% 用户无系统认知），营销转化率低。</strong></p>
+<ul class="report-list">
+<li>行业表现：智能家居客单价高、决策周期长；门店导购话术同质化；线上内容缺乏个性化。</li>
+<li>百度机会：<strong>Hogee 数字员工</strong> + <strong>数字员工-营销内容创作</strong> 可生成千店千面的导购视频、3D 户型讲解；<strong>客悦智能客服</strong>承接官网/App/小程序咨询，<strong>客悦智能外呼</strong> 做沉睡客户激活；<strong>智能搜推</strong>服务品牌官网与电商平台。</li>
+</ul>
+<p><strong>痛点 4：智能门锁、智能摄像头激增，安防与隐私风险加剧。</strong></p>
+<ul class="report-list">
+<li>行业表现：摄像头被入侵、家庭视频外泄事件频发；地产/物业对智能安防要求越来越严（等保 2.0、GB 35114）。</li>
+<li>百度机会：<strong>云安全中心</strong> + <strong>Web 应用防火墙</strong> + <strong>DDoS 防护服务</strong> + <strong>终端与车安全服务平台</strong> 为 IoT 平台提供端到端防护；<strong>Agent 安全中心</strong> + <strong>AI 安全护栏</strong> + <strong>大模型安全评测平台</strong> 专门应对 AI Agent 自身风险；<strong>智能可信数据空间</strong> 解决跨品牌数据互通下的隐私计算问题。</li>
+</ul>
+<p><strong>痛点 5：场景化体验不深，"回家模式"等成为噱头。</strong></p>
+<ul class="report-list">
+<li>行业表现：单点设备厂商缺乏场景理解能力，全屋方案商缺乏 AI 能力；不同房间的"模式"无法跨设备联动。</li>
+<li>百度机会：以<strong>百度一见视觉智能体平台</strong>做行为感知（看人在哪、做什么），以<strong>端到端语音语言大模型</strong>做多轮对话和情感识别，以<strong>千帆 Agent 平台</strong>做跨设备编排；用<strong>百度一镜数字人</strong>做虚拟家庭助理。</li>
+</ul>
+<p><strong>痛点 6：渠道分散、服务链条长，运营成本高。</strong></p>
+<ul class="report-list">
+<li>行业表现：厂商要同时管官网、天猫、抖音、京东、私域社群；经销商服务标准不一。</li>
+<li>百度机会：<strong>云资源运营管理系统</strong> 可为多渠道经销商提供 OEM 贴牌平台；<strong>智能搜推</strong>做私域分发；<strong>客悦对话洞察平台</strong>做客服与售后分析；<strong>数据可视化 Sugar BI</strong> 给经销商 BI 大盘。</li>
+</ul>
+<section id="section-1-4" class="sub-section"><h3 class="sub-title">1.4 百度智能云相关产品能力矩阵</h3></section>
+<p>将百度智能云产品大全中与智能家居场景强相关的产品，按能力分层梳理如下（产品名严格对应表格原文）：</p>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>能力层</th>
+<th>产品名称（原文）</th>
+<th>一句话价值</th>
+<th>适用场景（简）</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td><strong>AI 大脑层</strong></td>
+<td>百度千帆·大模型服务及 Agent 开发平台</td>
+<td>一站式大模型 + Agent 平台</td>
+<td>设备语音/视觉/控制 Agent</td>
+</tr>
+<tr class="alt">
+<td>AI 大脑层</td>
+<td>百度胜算·数据智能平台</td>
+<td>业务本体驱动的数据智能</td>
+<td>用户画像、运营分析</td>
+</tr>
+<tr class="">
+<td>AI 大脑层</td>
+<td>千帆大模型一体机</td>
+<td>软硬一体建模推理</td>
+<td>私有化部署</td>
+</tr>
+<tr class="alt">
+<td>AI 大脑层</td>
+<td>百度百舸一体机</td>
+<td>异构算力 + 多芯适配</td>
+<td>私有化算力底座</td>
+</tr>
+<tr class="">
+<td>AI 大脑层</td>
+<td>零门槛 AI 开发平台 EasyDL</td>
+<td>零代码训练定制模型</td>
+<td>设备厂商品牌定制识别</td>
+</tr>
+<tr class="alt">
+<td>AI 大脑层</td>
+<td>全功能 AI 开发平台 BML</td>
+<td>全功能 AI 开发</td>
+<td>模型自研团队</td>
+</tr>
+<tr class="">
+<td>AI 大脑层</td>
+<td>智能体（DuClaw / 秒哒 / 伐谋 / 百度搭子企业版 / Hogee / 数字员工 / 福宝 / 灵医 / RedClaw）</td>
+<td>多形态智能体，覆盖 C 端、B 端、行业</td>
+<td>家庭助理、企业 AI 营销、养老看护、医疗</td>
+</tr>
+<tr class="alt">
+<td><strong>感知层·语音</strong></td>
+<td>端到端语音语言大模型</td>
+<td>Cross-Attention 跨模态语音大模型</td>
+<td>远场语音、多轮对话</td>
+</tr>
+<tr class="">
+<td>感知层·语音</td>
+<td>大模型声音复刻 / 大模型语音合成 / 长文本合成 / 离线 SDK / 定制音库</td>
+<td>多场景 TTS</td>
+<td>智能音箱、语音助手、车家联动</td>
+</tr>
+<tr class="alt">
+<td>感知层·语音</td>
+<td>短语音识别极速版 / 标准版 / 实时语音识别 / 实时语音翻译 / AI 翻译配音</td>
+<td>ASR 全栈</td>
+<td>远场语音指令、多语种交互</td>
+</tr>
+<tr class="">
+<td>感知层·语音</td>
+<td>语音私有化部署方案 / 呼叫中心语音解决方案 / 有声阅读解决方案</td>
+<td>私有化、合规、客服</td>
+<td>设备厂商品牌定制</td>
+</tr>
+<tr class="alt">
+<td>感知层·图像</td>
+<td>看图识万物 / 图像内容理解 / 图像识别 / 图像搜索 / 图像增强 / AI 修图 / 图像特效</td>
+<td>多模态视觉</td>
+<td>安防、看护、电商搜图</td>
+</tr>
+<tr class="">
+<td>感知层·文字</td>
+<td>通用/卡证/交通/教育/财务票据/医疗票据 OCR + 大模型文档解析 + 文档图像处理</td>
+<td>多场景 OCR</td>
+<td>家电说明书识别、票据</td>
+</tr>
+<tr class="alt">
+<td>感知层·人脸</td>
+<td>人脸实名认证 / 人脸识别 / 人脸私有化 / 人脸识别 SDK</td>
+<td>端云一体人脸</td>
+<td>智能门锁、智能猫眼</td>
+</tr>
+<tr class="">
+<td>感知层·视觉</td>
+<td>百度一见视觉智能体平台（视觉应用 / 技能开发 / 见微·多模态视频分析盒 / 见睿·多模态视频分析一体机）</td>
+<td>利旧摄像头 + 视频 AI</td>
+<td>安防、行为分析</td>
+</tr>
+<tr class="alt">
+<td><strong>物联接入层</strong></td>
+<td>度家-AIOT 语音平台</td>
+<td>IoT 场景语音语义能力</td>
+<td>设备厂商 AI 升级</td>
+</tr>
+<tr class="">
+<td>物联接入层</td>
+<td>天工边云融合物联网平台</td>
+<td>私有化 IoT 平台</td>
+<td>地产/物业自建 IoT</td>
+</tr>
+<tr class="alt">
+<td>物联接入层</td>
+<td>物联网核心套件 IoT Core</td>
+<td>全托管海量设备接入</td>
+<td>设备厂商上云</td>
+</tr>
+<tr class="">
+<td><strong>计算与存储</strong></td>
+<td>GPU 云服务器 / 云服务器 BCC / 弹性裸金属 / 本地计算集群 / 弹性伸缩</td>
+<td>弹性的 AI 算力</td>
+<td>模型训练/推理</td>
+</tr>
+<tr class="alt">
+<td>计算与存储</td>
+<td>百度百舸 · AI 计算平台 / 云高性能计算 / 智算网络平台</td>
+<td>大规模 AI 算力调度</td>
+<td>千亿参数大模型训练</td>
+</tr>
+<tr class="">
+<td>计算与存储</td>
+<td>对象存储 BOS / 云磁盘 / 文件存储 CFS / 并行文件存储 PFS / 极速文件缓存 RapidFS / 存储网关 BSG / 云备份</td>
+<td>多形态存储</td>
+<td>安防视频湖、图片湖</td>
+</tr>
+<tr class="alt">
+<td>计算与存储</td>
+<td>云原生数据库 GaiaDB / RDS MySQL / PostgreSQL / 向量数据库 VectorDB / Redis / DocDB / TSDB</td>
+<td>多模数据库</td>
+<td>用户行为、设备时序</td>
+</tr>
+<tr class="">
+<td>计算与存储</td>
+<td>MapReduce / 流式计算 / Elasticsearch / 数据仓库 Doris / 数据可视化 Sugar BI</td>
+<td>大数据套件</td>
+<td>BI、运营分析</td>
+</tr>
+<tr class="alt">
+<td><strong>容器与中间件</strong></td>
+<td>容器引擎 CCE / 容器镜像服务 CCR / 容器实例 BCI / 服务网格 / 微服务引擎 / AI 原生网关 / 函数计算 CFC / 智能体沙箱</td>
+<td>云原生全栈</td>
+<td>中台搭建</td>
+</tr>
+<tr class="">
+<td><strong>安全与合规</strong></td>
+<td>DDoS 防护 / Web 应用防火墙 / 云安全中心 / 云堡垒机 / 安全大脑-安全运营中心</td>
+<td>云原生安全</td>
+<td>IoT 平台安全</td>
+</tr>
+<tr class="alt">
+<td>安全与合规</td>
+<td>Agent 安全中心 / AI 安全护栏 / 大模型安全评测平台 / 数据保险箱</td>
+<td>AI/Agent 风险治理</td>
+<td>大模型合规</td>
+</tr>
+<tr class="">
+<td>安全与合规</td>
+<td>百度智能风控 / 验证码 / 号码安全 / 终端与车安全 / 应用加固 / 全球网络加速 / 司南 AI 审核</td>
+<td>业务与内容安全</td>
+<td>App 上架、内容审核</td>
+</tr>
+<tr class="alt">
+<td>安全与合规</td>
+<td>安全评估 / 等保合规咨询 / 安全培训 / 代码审计 / 安全加固</td>
+<td>合规咨询</td>
+<td>等保 2.0</td>
+</tr>
+<tr class="">
+<td>安全与合规</td>
+<td>史宾格 / 密钥管理 KMS / 智能合规平台 / 智能可信数据空间</td>
+<td>数据安全与隐私</td>
+<td>跨品牌数据互通</td>
+</tr>
+<tr class="alt">
+<td><strong>边缘 / 端</strong></td>
+<td>见微·多模态视频分析盒 / 见睿·多模态视频分析一体机 / 边缘计算单元 / 磐玉·蜂巢服务器 / 磐玉·边缘计算盒 / 边缘计算节点 / 边缘服务器</td>
+<td>云边端协同</td>
+<td>实时识别、低延迟</td>
+</tr>
+<tr class="">
+<td><strong>混合云</strong></td>
+<td>专有云 ABC Stack / 百度百舸·AI Stack / 百度天池超节点 / 百舸一体机 / 广目混合云管理平台</td>
+<td>私有化交付</td>
+<td>客户私有化诉求</td>
+</tr>
+<tr class="alt">
+<td><strong>行业应用</strong></td>
+<td>百度智能云福宝</td>
+<td>8 类养老场景 Agent</td>
+<td>智慧养老（适老家居）</td>
+</tr>
+<tr class="">
+<td>行业应用</td>
+<td>智慧城市（政务大模型、统管通办）</td>
+<td>政务 AI</td>
+<td>智慧社区联动</td>
+</tr>
+<tr class="alt">
+<td>行业应用</td>
+<td>客悦智能客服 / 智能外呼 / 客户洞察 / 智能通信 / 智能语音 / 智能搜推</td>
+<td>服销一体化</td>
+<td>品牌客服</td>
+</tr>
+<tr class="">
+<td>行业应用</td>
+<td>智慧金融（智金·金融智能体、百战·营销代运营）</td>
+<td>金融 AI</td>
+<td>家居分期、消费金融</td>
+</tr>
+<tr class="alt">
+<td>行业应用</td>
+<td>智慧交通 / 道路隐患排查云平台 / 智能信控 / 交通专家系统</td>
+<td>交通 AI</td>
+<td>配套（车家联动）</td>
+</tr>
+<tr class="">
+<td><strong>视频云</strong></td>
+<td>音视频直播 / 实时音视频 / 云导播台 / 移动直播 SDK / 播放器 SDK / 音视频处理 / 智感超清 / 数字水印 / 视频生成 / 智能集锦 / 内容分析 / 司南 AI 审核 / 视频质量检测 / 多模态检索 / 智能点播平台 / 智能赛事直播平台 / 多模态实时互动平台</td>
+<td>全栈视频能力</td>
+<td>安防、家居直播带货</td>
+</tr>
+<tr class="alt">
+<td><strong>数字人/内容</strong></td>
+<td>百度一镜数字人 / Hogee 数字员工 / 数字员工-营销内容创作 / 数字员工-组件开放平台</td>
+<td>数字人内容生产</td>
+<td>品牌营销、虚拟客服</td>
+</tr>
+<tr class="">
+<td><strong>办公与协作</strong></td>
+<td>智能文档分析平台 / 智能代码助手文心快码 / iCoding-AI Cloud IDE / 百度网盘企业版</td>
+<td>智能办公</td>
+<td>设备厂商内部研发提效</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="quote"><strong>核心叙事</strong>：百度智能云是国内少数同时具备"AI 大模型 + 视觉感知 + 语音感知 + IoT 平台 + 边缘硬件 + 安全合规 + 行业智能体"的厂商，能向智能家居客户提供"一套底座 + 一组感知 + 一组应用"的端到端方案。</blockquote>
+<section id="section-1-5" class="sub-section"><h3 class="sub-title">1.5 客户机会权重评分模型</h3></section>
+<p>为系统化筛选产业链各企业机会，建立 6 维加权评分模型（满分 100）。后续 6 个场景章节中均沿用此模型，对产业链每一家目标企业打分。</p>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>维度</th>
+<th>权重</th>
+<th>评分要点（1–10）</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td><strong>D1 战略匹配度</strong></td>
+<td>30 分</td>
+<td>客户核心业务与百度智能云产品矩阵契合度（如设备厂商 × AIoT、地产 × 全屋智能、家装 × 设计中台）</td>
+</tr>
+<tr class="alt">
+<td><strong>D2 采购规模与预算</strong></td>
+<td>20 分</td>
+<td>公司体量、营收规模、是否上市/已融资、过往云支出量级</td>
+</tr>
+<tr class="">
+<td><strong>D3 决策链成熟度</strong></td>
+<td>15 分</td>
+<td>是否有信息化/云转型 KPI、是否已有云服务基础、CTO/数字化一把手是否到位</td>
+</tr>
+<tr class="alt">
+<td><strong>D4 关系与切入路径</strong></td>
+<td>15 分</td>
+<td>现有合作伙伴、是否易触达决策人（高层访问/区域 KA 渠道）</td>
+</tr>
+<tr class="">
+<td><strong>D5 标杆价值</strong></td>
+<td>10 分</td>
+<td>行业地位、案例可复制性、媒体曝光价值</td>
+</tr>
+<tr class="alt">
+<td><strong>D6 业务紧迫性</strong></td>
+<td>10 分</td>
+<td>客户当下痛点强度、政策合规压力、竞品动作倒逼</td>
+</tr>
+<tr class="">
+<td><strong>合计</strong></td>
+<td><strong>100 分</strong></td>
+<td>≥ 80：战略客户（S）；70–79：重点客户（A）；60–69：机会客户（B）；< 60：观察池（C）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>评分等级说明：</strong></p>
+<ul class="report-list">
+<li><strong>S 级（≥80）</strong>：列入年度战略客户清单，由 KA 团队主导，匹配高层资源与定制化方案。</li>
+<li><strong>A 级（70–79）</strong>：重点客户，由区域销售 + 产品线联合跟进，目标年内出单。</li>
+<li><strong>B 级（60–69）</strong>：机会客户，由 SDR/区域销售持续培育，季度回访。</li>
+<li><strong>C 级（<60）</strong>：进入长期观察池，等待触发事件（如新业务线、融资、新政策）。</li>
+</ul>
+<p>后续每个场景章节，会给出该场景下的 Top 客户评分表，并明确切入产品组合。</p>
+<hr class="divider">
+<section id="chapter-2" class="chapter"><div class="chapter-num">第 2 章</div><h2 class="chapter-title">2. 智能家居应用场景：全屋智能</h2></section>
+<section id="section-2-1" class="sub-section"><h3 class="sub-title">2.1 全屋智能场景概述</h3></section>
+<p>全屋智能是智能家居的"集大成"形态——将家庭视为一个整体系统，让各类子系统（照明、安防、遮阳、环境、电器、净水、暖通、娱乐、健康、睡眠、卫浴、客房、民宿、智慧养老、智慧社区）按空间（客厅、卧室、厨房、餐厅、卫生间、阳台、书房、楼梯、玄关、走廊、衣帽间、宠物间、儿童房、车库、健身房）和场景模式（起床、回家、离家、就餐、健身、睡眠、学习、办公、会客、洗浴；安全防盗、老人看护、母婴看护、宠物照料、儿童教育、聚会娱乐、健康检测、环境检测、环境控制、节约能耗）联动运行。报告头豹研究院定义为"通过多系统深度协同与场景化服务，实现空间功能精细化覆盖与主动式环境调控"。</p>
+<p><strong>对百度智能云的销售含义</strong>：全屋智能客户的需求不是"某一个云产品"，而是"一套可以承接 10+ 子系统联动的底座 + 一组可以定义场景的 Agent 平台 + 一批可以本地化运行的边缘设备"。这恰好对应百度"云边端 + 大模型 + Agent"的组合，叙事张力强、客单价高、复制性好。</p>
+<section id="section-2-2" class="sub-section"><h3 class="sub-title">2.2 主要设备、关键技术与应用模式</h3></section>
+<p><strong>主要设备清单</strong>（按子系统分类，对应图谱中游设备方）：</p>
+<ul class="report-list">
+<li><strong>智能照明</strong>：吸顶灯、灯带、筒射灯、开关面板——欧普照明、雷士照明、飞利浦、西蒙电气、鸿雁、公牛。</li>
+<li><strong>智能安防</strong>：智能门锁、摄像头、传感器、烟感、燃气、漏水、人体、门窗——海康威视、大华股份、宇视科技、天地伟业、英飞拓、TP-LINK、萤石；亚太天能、必达、盼盼、凯迪仕（门锁）。</li>
+<li><strong>智能遮阳</strong>：智能窗帘电机、开合帘、卷帘、香格里拉帘——视贝、LifeSmart 云起、控客、科力屋、河东电子。</li>
+<li><strong>智能环境</strong>：温湿度、空气质量、CO₂、PM2.5 传感器——汉威科技、华工科技、豪威集团、美新半导体、歌尔微电子。</li>
+<li><strong>智能电器</strong>：冰箱、洗衣机、空调、厨电——海尔、美的、格力、海信、TCL、长虹、九阳、方太。</li>
+<li><strong>智能暖通</strong>：中央空调、地暖、新风——和利时、汇川技术、中控技术（控制模块）。</li>
+<li><strong>智能影音</strong>：电视、投影、音箱、回音壁——极米、坚果投影、漫步者、音丽士、泊声。</li>
+<li><strong>智能睡眠</strong>：智能床、助眠灯、白噪音——智能床厂商（多家中小厂商）；助眠灯（小家电）。</li>
+<li><strong>智能卫浴</strong>：智能马桶、智能浴缸、智能魔镜——箭牌卫浴、九牧、恒洁、惠达。</li>
+<li><strong>智慧养老</strong>：毫米波雷达跌倒检测、智能床垫、紧急呼叫——百度智能云福宝生态合作伙伴。</li>
+<li><strong>全屋网关 / 中控屏</strong>：网关、中控屏、智能音箱——绿米 Aqara、欧瑞博、摩根智能、海尔智家、华为全屋智能、小米米家、LifeSmart 云起、河东电子、视贝、天乔科技、控客、科力屋。</li>
+</ul>
+<p><strong>关键技术</strong>：</p>
+<ul class="report-list">
+<li><strong>通信协议</strong>：Wi-Fi、Zigbee、蓝牙 Mesh、Thread/Matter、KNX、PLC 电力线载波、Modbus、NB-IoT、LoRa。2024–2026 国标（GB/T 46455 系列、Matter 1.3）将进一步推动协议统一。</li>
+<li><strong>感知</strong>：毫米波雷达（人体存在、跌倒、呼吸）、PIR（人体感应）、温度/湿度/光照/空气质量/水浸/烟雾/燃气传感器。</li>
+<li><strong>AI</strong>：语音大模型（对话、TTS）、视觉大模型（行为识别、人脸识别）、端到端语音大模型、Agent 编排、向量数据库语义检索。</li>
+<li><strong>云边端协同</strong>：端侧 MCU/SoC 实时控制；边缘网关本地决策（断网可用）；云端大模型训练 + 场景编排。</li>
+</ul>
+<p><strong>应用模式</strong>：典型有"回家""离家""睡眠""起床""就餐""会客""影音""洗浴""办公""老人看护""母婴看护""宠物照料""儿童教育"等场景模式库。模式由"触发条件 + 设备动作 + 用户反馈"构成；触发条件可以是时间（天文时钟）、传感器（人体/光照/温湿度）、语音指令、地理围栏、人脸识别等。</p>
+<section id="section-2-3" class="sub-section"><h3 class="sub-title">2.3 全屋智能核心痛点</h3></section>
+<ol class="report-list ordered">
+<li><strong>协议不统一，跨品牌设备难联动</strong>——地产精装交付一套房，可能涉及 8–15 家不同协议设备；后续维护和升级成本极高。</li>
+<li><strong>场景"假智能"</strong>——大量方案停留在"App + 场景预设"阶段，无法基于用户行为和习惯主动学习；2026 年 L1–L5 分级标准实施后，"假智能"将无处遁形。</li>
+<li><strong>数据孤岛与隐私</strong>——家庭摄像头、人脸识别、健康数据分属不同厂商，互通困难；一旦发生数据泄露，几乎无解。</li>
+<li><strong>售后分散</strong>——智能家居一旦出故障，用户不知道找品牌方、集成商还是地产物业，售后体验极差。</li>
+<li><strong>本地化与断网可用</strong>——纯云方案在断网时几乎失效；用户对"本地智能"诉求强烈。</li>
+<li><strong>C 端获客成本高、B 端决策周期长</strong>——单品销售获客成本动辄 2000+；地产精装做全屋智能，决策链条涉及设计、工程、采购、物业，至少 6 个月以上。</li>
+</ol>
+<section id="section-2-4" class="sub-section"><h3 class="sub-title">2.4 百度智能云机会点与产品切入</h3></section>
+<p>围绕全屋智能总集商、地产开发商、家装/家装建筑企业、智能控制中游厂商四条主线，给出"产品组合 + 切入方式"建议。所有产品名称严格对应《百度智能云产品大全》原文。</p>
+<p><strong>机会 A1：总集商 / 全屋智能方案商（绿米 Aqara、欧瑞博、摩根智能、小米米家、华为全屋智能、海尔智家、美的）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆·大模型服务及 Agent 开发平台</strong>——为方案商提供 Agent 编排能力，把"回家模式""睡眠模式"做成可学习的 Agent。</li>
+<li><strong>物联网核心套件 IoT Core</strong> 或 <strong>天工边云融合物联网平台</strong>——为方案商提供跨品牌、跨协议统一接入底座。</li>
+<li><strong>度家-AIOT 语音平台</strong>——快速给方案商补齐语音语义能力。</li>
+<li><strong>百度一见视觉智能体平台</strong>（见微·多模态视频分析盒 / 见睿·多模态视频分析一体机）——利旧摄像头，叠加行为识别、跌倒检测。</li>
+<li><strong>百度智能云福宝</strong>——适老家居 Agent，覆盖"老人看护"模式核心需求。</li>
+<li><strong>切入方式</strong>：以"百度 AI + Agent 能力补全方案商生态"为切入点；针对有私有化诉求的客户，叠加<strong>专有云 ABC Stack / 百舸一体机 / 千帆大模型一体机</strong>。</li>
+</ul>
+<p><strong>机会 A2：地产开发商（招商蛇口、龙湖集团、保利发展、华润置地、绿城中国）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>物联网核心套件 IoT Core + 微服务引擎 + API 网关</strong>——做"全屋智能中台"。</li>
+<li><strong>百度千帆·大模型服务及 Agent 开发平台 + 智能体沙箱</strong>——做面向业主的家居 Agent。</li>
+<li><strong>云原生数据库 GaiaDB / 向量数据库 VectorDB / 时序时空数据库 TSDB</strong>——承载业主数据、设备时序、个性化推荐。</li>
+<li><strong>云安全中心 / Agent 安全中心 / 数据保险箱 / 智能合规平台</strong>——满足等保 2.0 与 GB 35114 安防要求。</li>
+<li><strong>CDN 内容分发网络 / 音视频直播 / 实时音视频 / 智能点播平台</strong>——做社区与户内视频增值服务。</li>
+<li><strong>百度一镜数字人 / Hogee 数字员工</strong>——售楼处数字人顾问、社区数字人管家。</li>
+<li><strong>切入方式</strong>：以"全屋智能中台 + AI 社区运营"为整体方案；与地产数字化部门联合立项；考虑设立"百度智能云 × 地产"联合实验室。</li>
+</ul>
+<p><strong>机会 A3：家装建筑/家装设计企业（齐家网、土巴兔、星艺装饰、红蚂蚁装饰、金螳螂、东易日盛、聚通装饰、图森、名雕装饰、生活家家居）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆·大模型服务及 Agent 开发平台 + EasyDL</strong>——为家装设计师提供户型识别、风格推荐、智能布线辅助。</li>
+<li><strong>百度一镜数字人 / 数字员工-营销内容创作</strong>——为家装门店提供千店千面数字人导购。</li>
+<li><strong>客悦智能客服 / 智能外呼 / 客户洞察</strong>——承接家装咨询、跟进、复购。</li>
+<li><strong>智能搜推</strong>——家装平台私域个性化推荐。</li>
+<li><strong>数字孪生地图 / 智慧离线地图</strong>——做户型 3D 数字化与虚拟样板间。</li>
+<li><strong>切入方式</strong>：以"AI 设计助理 + 数字人营销"作为切入点，季度签约。</li>
+</ul>
+<p><strong>机会 A4：智能控制中游厂商（天乔科技、视贝、LifeSmart 云起、控客、科力屋、河东电子）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>物联网核心套件 IoT Core / 度家-AIOT 语音平台</strong>——云上接入与语音接入。</li>
+<li><strong>百度一见视觉智能体平台</strong>——AI 升级摄像头/中控屏。</li>
+<li><strong>EasyDL / BML</strong>——为厂商训练门锁识别、场景识别等定制模型。</li>
+<li><strong>千帆大模型一体机 / 百舸一体机 / 百度百舸·AI Stack</strong>——私有化部署。</li>
+<li><strong>切入方式</strong>：以"AI 升级套餐"切入，绑定头部 2–3 家打造行业样板。</li>
+</ul>
+<section id="section-2-5" class="sub-section"><h3 class="sub-title">2.5 客户机会评分与切入建议</h3></section>
+<p>下表按 1.5 节的评分模型打分（评分基于公开资料 + 销售经验判断，最终落地需以 KA 实地摸排为准）。</p>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>客户（来自产业链表）</th>
+<th>D1</th>
+<th>D2</th>
+<th>D3</th>
+<th>D4</th>
+<th>D5</th>
+<th>D6</th>
+<th>总分</th>
+<th>等级</th>
+<th>切入建议</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td>绿米 Aqara</td>
+<td>28</td>
+<td>16</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>86</td>
+<td>S</td>
+<td>AIoT 平台合作 + 千帆 Agent</td>
+</tr>
+<tr class="alt">
+<td>欧瑞博</td>
+<td>27</td>
+<td>16</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>85</td>
+<td>S</td>
+<td>智能中屏 + Agent 编排</td>
+</tr>
+<tr class="">
+<td>摩根智能</td>
+<td>26</td>
+<td>14</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>7</td>
+<td>78</td>
+<td>A</td>
+<td>高端定制方案 + 私有化</td>
+</tr>
+<tr class="alt">
+<td>小米（全屋智能线）</td>
+<td>22</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>89</td>
+<td>S</td>
+<td>谨慎：自研 IoT 与自建云为主，找 AI 增量</td>
+</tr>
+<tr class="">
+<td>华为（全屋智能线）</td>
+<td>22</td>
+<td>19</td>
+<td>15</td>
+<td>13</td>
+<td>10</td>
+<td>9</td>
+<td>88</td>
+<td>S</td>
+<td>谨慎：HarmonyOS 生态闭环，找鸿蒙外延</td>
+</tr>
+<tr class="alt">
+<td>海尔智家</td>
+<td>27</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>94</td>
+<td>S</td>
+<td>重点：私有云 + 大模型 + 适老</td>
+</tr>
+<tr class="">
+<td>美的（全屋智能线）</td>
+<td>27</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>94</td>
+<td>S</td>
+<td>重点：家电 AI 升级 + 美居 App Agent</td>
+</tr>
+<tr class="alt">
+<td>招商蛇口</td>
+<td>25</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>9</td>
+<td>88</td>
+<td>S</td>
+<td>全屋智能中台 + AI 社区</td>
+</tr>
+<tr class="">
+<td>龙湖集团</td>
+<td>25</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>9</td>
+<td>88</td>
+<td>S</td>
+<td>千丁数智社区联动</td>
+</tr>
+<tr class="alt">
+<td>保利发展</td>
+<td>24</td>
+<td>18</td>
+<td>14</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>85</td>
+<td>S</td>
+<td>央企集采优势抢单</td>
+</tr>
+<tr class="">
+<td>华润置地</td>
+<td>25</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>8</td>
+<td>87</td>
+<td>S</td>
+<td>智慧社区 + 适老</td>
+</tr>
+<tr class="alt">
+<td>绿城中国</td>
+<td>24</td>
+<td>18</td>
+<td>14</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>85</td>
+<td>S</td>
+<td>高端楼盘全屋智能</td>
+</tr>
+<tr class="">
+<td>齐家网</td>
+<td>24</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>9</td>
+<td>84</td>
+<td>S</td>
+<td>家装 AI + 数字人营销</td>
+</tr>
+<tr class="alt">
+<td>土巴兔</td>
+<td>23</td>
+<td>16</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>81</td>
+<td>S</td>
+<td>装修服务 AI 化</td>
+</tr>
+<tr class="">
+<td>金螳螂</td>
+<td>22</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>81</td>
+<td>S</td>
+<td>装企数字化转型</td>
+</tr>
+<tr class="alt">
+<td>红蚂蚁装饰</td>
+<td>20</td>
+<td>13</td>
+<td>11</td>
+<td>10</td>
+<td>7</td>
+<td>7</td>
+<td>68</td>
+<td>B</td>
+<td>区域型装企，跟随</td>
+</tr>
+<tr class="">
+<td>视贝</td>
+<td>23</td>
+<td>14</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>8</td>
+<td>76</td>
+<td>A</td>
+<td>AI 升级套餐</td>
+</tr>
+<tr class="alt">
+<td>LifeSmart 云起</td>
+<td>23</td>
+<td>14</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>8</td>
+<td>76</td>
+<td>A</td>
+<td>AI 升级套餐</td>
+</tr>
+<tr class="">
+<td>控客</td>
+<td>22</td>
+<td>13</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>7</td>
+<td>73</td>
+<td>A</td>
+<td>区域 KA 跟进</td>
+</tr>
+<tr class="alt">
+<td>科力屋</td>
+<td>21</td>
+<td>12</td>
+<td>11</td>
+<td>10</td>
+<td>7</td>
+<td>7</td>
+<td>68</td>
+<td>B</td>
+<td>培育</td>
+</tr>
+<tr class="">
+<td>河东电子</td>
+<td>21</td>
+<td>12</td>
+<td>11</td>
+<td>10</td>
+<td>7</td>
+<td>7</td>
+<td>68</td>
+<td>B</td>
+<td>培育</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Top 5 切入建议</strong>：海尔智家、美的、绿米 Aqara、欧瑞博、招商蛇口——分别代表家电厂商自有生态升级、地产集采、第三方方案商三类典型客户。</p>
+<hr class="divider">
+<section id="chapter-3" class="chapter"><div class="chapter-num">第 3 章</div><h2 class="chapter-title">3. 智能家居应用场景：智慧客厅</h2></section>
+<section id="section-3-1" class="sub-section"><h3 class="sub-title">3.1 智慧客厅场景概述</h3></section>
+<p>头豹研究院明确指出："智慧客厅是智能家居场景化应用的战略高地。"客厅承载娱乐、社交、会客、健身、家庭互动等高频场景，是用户停留时间最长、单价最高的家庭空间。其核心体验包含沉浸式影音娱乐、智能化健康管理、自适应环境调控、全域设备协同。</p>
+<section id="section-3-2" class="sub-section"><h3 class="sub-title">3.2 主要设备、关键技术与应用模式</h3></section>
+<p><strong>主要设备</strong>：</p>
+<ul class="report-list">
+<li><strong>影音核心</strong>：智能电视、智能投影、智能音箱、回音壁、家庭影院——智能电视（TCL、海信、长虹、创维、海尔、美的、小米等）、智能投影（极米、坚果投影）、智能音箱（漫步者、音丽士、泊声）。</li>
+<li><strong>环境控制</strong>：智能照明、智能窗帘、智能空调、新风——欧普、雷士、飞利浦、鸿雁、公牛。</li>
+<li><strong>安防入口</strong>：智能门锁、智能猫眼、智能摄像头、智能门铃——凯迪仕、亚太天能、必达、盼盼、海康威视、大华、萤石。</li>
+<li><strong>生活服务</strong>：扫地机器人、智能沙发、智能插座、智能开关——绿米、欧瑞博、河东电子、视贝、控客。</li>
+<li><strong>健康监测</strong>：智能体重秤、智能手环、毫米波雷达——汉威科技、华工科技等传感器厂商。</li>
+</ul>
+<p><strong>关键技术</strong>：Wi-Fi/蓝牙/NFC、指纹识别、人脸识别、毫米波雷达、语音大模型、计算机视觉、环境感知、空间交互（手势/眼神）。</p>
+<p><strong>应用模式</strong>：娱乐模式（语音指令触发灯光/音响/窗帘联动）、健身模式（AI 健身算法 + 摄像头纠正姿势）、回家模式（指纹/人脸触发灯光柔光、空调启动）、离家模式（一键关闭电器、启动安防）。</p>
+<section id="section-3-3" class="sub-section"><h3 class="sub-title">3.3 智慧客厅核心痛点</h3></section>
+<ol class="report-list ordered">
+<li><strong>多品牌音箱/中控难以统一</strong>——小度、小爱、天猫精灵、Siri 各占山头，跨品牌联动差。</li>
+<li><strong>影音设备孤岛</strong>——电视、投影、回音壁来自不同品牌，HDMI CEC、eARC 协议兼容性差。</li>
+<li><strong>健身交互浅</strong>——AI 健身停留在"动作识别"，缺乏个性化指导、动作矫正深度。</li>
+<li><strong>客厅安防体验差</strong>——智能门锁与摄像头报警割裂；陌生人识别率低。</li>
+<li><strong>客厅空气质量与健康</strong>——PM2.5、CO₂、二手烟、过敏原监测不足。</li>
+</ol>
+<section id="section-3-4" class="sub-section"><h3 class="sub-title">3.4 百度智能云机会点与产品切入</h3></section>
+<p><strong>机会 B1：智能音箱 / 智能投影厂商（极米、坚果投影、漫步者、音丽士、泊声）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>端到端语音语言大模型 + 大模型语音合成 + 大模型声音复刻 + 短语音识别 / 实时语音识别</strong>——升级远场语音。</li>
+<li><strong>百度千帆·大模型服务及 Agent 开发平台</strong>——做"客厅智能体"，联动灯光、空调、投影。</li>
+<li><strong>AI 翻译配音 / 有声阅读解决方案</strong>——影音内容跨语言。</li>
+<li><strong>切入方式</strong>：以"语音大模型 + 客厅 Agent"为差异化卖点切入。</li>
+</ul>
+<p><strong>机会 B2：智能电视厂商（TCL、海信、长虹、小米）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆 + 智能体（DuClaw / 秒哒 / 伐谋）</strong>——电视 OS 集成家庭 Agent。</li>
+<li><strong>数字员工-营销内容创作 / 百度一镜数字人</strong>——电视屏数字人顾问。</li>
+<li><strong>视频生成 / 智能集锦 / 智感超清 / 多模态检索</strong>——内容侧增值。</li>
+<li><strong>音视频直播 / 实时音视频</strong>——客厅健身、社交。</li>
+<li><strong>切入方式</strong>：以"AI Agent + 内容生产"组合切入；规避 OS 系统层冲突，定位为"云上 AI 能力 + 内容生态"。</li>
+</ul>
+<p><strong>机会 B3：智能门锁 / 安防厂商（凯迪仕、亚太天能、必达、盼盼、海康威视、大华、萤石）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>人脸识别 / 人脸实名认证 / 人脸识别 SDK / 人脸私有化部署包</strong>——门锁人脸。</li>
+<li><strong>百度一见视觉智能体平台 + 见微·多模态视频分析盒 / 见睿·多模态视频分析一体机</strong>——客厅摄像头视频 AI。</li>
+<li><strong>云安全中心 / 终端与车安全服务平台 / 应用加固与安全检测</strong>——端到端安全。</li>
+<li><strong>Agent 安全中心 / AI 安全护栏</strong>——AI 摄像头内容合规。</li>
+<li><strong>切入方式</strong>：以"AI 视频分析 + 端云协同"切入安防中游。</li>
+</ul>
+<p><strong>机会 B4：扫地机器人 / 智能小家电（石头、追觅、科沃斯、云鲸及图谱内智能家电品牌）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆 Agent + 千帆大模型一体机</strong>——本地 + 云端智能调度。</li>
+<li><strong>百度一见视觉智能体平台</strong>——视觉避障升级。</li>
+<li><strong>EasyDL / BML</strong>——定制识别模型。</li>
+<li><strong>切入方式</strong>：以"AI 升级套餐"切入。</li>
+</ul>
+<section id="section-3-5" class="sub-section"><h3 class="sub-title">3.5 客户机会评分与切入建议</h3></section>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>客户</th>
+<th>D1</th>
+<th>D2</th>
+<th>D3</th>
+<th>D4</th>
+<th>D5</th>
+<th>D6</th>
+<th>总分</th>
+<th>等级</th>
+<th>切入建议</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td>海尔（电视线）</td>
+<td>25</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>92</td>
+<td>S</td>
+<td>电视 + 全屋 + Agent</td>
+</tr>
+<tr class="alt">
+<td>美的（电视/小家电线）</td>
+<td>25</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>92</td>
+<td>S</td>
+<td>全屋 + 家电 AI</td>
+</tr>
+<tr class="">
+<td>TCL</td>
+<td>25</td>
+<td>19</td>
+<td>14</td>
+<td>13</td>
+<td>10</td>
+<td>9</td>
+<td>90</td>
+<td>S</td>
+<td>电视 OS Agent</td>
+</tr>
+<tr class="alt">
+<td>海信</td>
+<td>25</td>
+<td>19</td>
+<td>14</td>
+<td>13</td>
+<td>10</td>
+<td>9</td>
+<td>90</td>
+<td>S</td>
+<td>电视 + 信控</td>
+</tr>
+<tr class="">
+<td>长虹</td>
+<td>23</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>82</td>
+<td>S</td>
+<td>AI 升级</td>
+</tr>
+<tr class="alt">
+<td>极米</td>
+<td>26</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>85</td>
+<td>S</td>
+<td>投影 + 客厅 Agent</td>
+</tr>
+<tr class="">
+<td>坚果投影</td>
+<td>25</td>
+<td>16</td>
+<td>12</td>
+<td>11</td>
+<td>9</td>
+<td>8</td>
+<td>81</td>
+<td>S</td>
+<td>投影 AI 升级</td>
+</tr>
+<tr class="alt">
+<td>漫步者</td>
+<td>24</td>
+<td>15</td>
+<td>13</td>
+<td>11</td>
+<td>9</td>
+<td>8</td>
+<td>80</td>
+<td>S</td>
+<td>音箱语音大模型</td>
+</tr>
+<tr class="">
+<td>音丽士</td>
+<td>22</td>
+<td>13</td>
+<td>11</td>
+<td>10</td>
+<td>7</td>
+<td>7</td>
+<td>70</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="alt">
+<td>泊声</td>
+<td>22</td>
+<td>13</td>
+<td>11</td>
+<td>10</td>
+<td>7</td>
+<td>7</td>
+<td>70</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="">
+<td>凯迪仕</td>
+<td>25</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>9</td>
+<td>85</td>
+<td>S</td>
+<td>门锁人脸 + 安防</td>
+</tr>
+<tr class="alt">
+<td>亚太天能</td>
+<td>23</td>
+<td>15</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>8</td>
+<td>77</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="">
+<td>必达</td>
+<td>22</td>
+<td>14</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>8</td>
+<td>75</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="alt">
+<td>盼盼</td>
+<td>22</td>
+<td>14</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>8</td>
+<td>75</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="">
+<td>海康威视</td>
+<td>26</td>
+<td>19</td>
+<td>15</td>
+<td>13</td>
+<td>10</td>
+<td>9</td>
+<td>92</td>
+<td>S</td>
+<td>视觉 AI + 一见</td>
+</tr>
+<tr class="alt">
+<td>大华股份</td>
+<td>26</td>
+<td>19</td>
+<td>15</td>
+<td>13</td>
+<td>10</td>
+<td>9</td>
+<td>92</td>
+<td>S</td>
+<td>视觉 AI + 一见</td>
+</tr>
+<tr class="">
+<td>萤石</td>
+<td>25</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>9</td>
+<td>85</td>
+<td>S</td>
+<td>家用摄像头 AI 升级</td>
+</tr>
+<tr class="alt">
+<td>宇视科技</td>
+<td>24</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>83</td>
+<td>S</td>
+<td>视觉 AI 升级</td>
+</tr>
+<tr class="">
+<td>天地伟业</td>
+<td>23</td>
+<td>16</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>81</td>
+<td>S</td>
+<td>视觉 AI 升级</td>
+</tr>
+<tr class="alt">
+<td>英飞拓</td>
+<td>22</td>
+<td>15</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>7</td>
+<td>75</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+</tbody>
+</table></div>
+<hr class="divider">
+<section id="chapter-4" class="chapter"><div class="chapter-num">第 4 章</div><h2 class="chapter-title">4. 智能家居应用场景：智慧卧室</h2></section>
+<section id="section-4-1" class="sub-section"><h3 class="sub-title">4.1 智慧卧室场景概述</h3></section>
+<p>中国超 3 亿人口面临睡眠障碍问题，75% 以上受访者入睡时间集中于 23 点后，其中近 30% 群体存在凌晨 1 点后入睡的严重延迟现象（头豹研究院）。智慧卧室作为智能家居的核心场景之一，正通过物联网、人工智能与生物传感技术的深度融合，重塑人类睡眠健康管理范式，未来将进一步拓展至压力管理、认知行为干预等心理健康领域，形成覆盖睡眠全周期的数字化健康管理闭环。</p>
+<section id="section-4-2" class="sub-section"><h3 class="sub-title">4.2 主要设备、关键技术与应用模式</h3></section>
+<p><strong>主要设备</strong>：</p>
+<ul class="report-list">
+<li><strong>环境</strong>：智能床、智能床垫、智能枕、智能窗帘、智能空调、智能加湿器、智能空气净化器、智能香薰机、助眠灯。</li>
+<li><strong>监测</strong>：智能睡眠监测仪（手环/戒指/床垫贴片）、智能手环、毫米波雷达（呼吸/心率）、智能体重秤。</li>
+<li><strong>交互</strong>：智能音箱、智能中控屏、智能开关、语音助手。</li>
+<li><strong>安防</strong>：智能门锁、摄像头、烟雾、燃气、门窗传感器。</li>
+</ul>
+<p><strong>关键技术</strong>：毫米波雷达非视觉感知、生物传感、AI 算法（睡眠分期）、温湿度/光照/空气质量传感、AIoT 联动、端到端语音大模型。</p>
+<p><strong>应用模式</strong>：睡眠模式（定时关灯、关窗帘、智能床按摩、香薰/助眠音乐）、起床模式（床头抬起、窗帘拉开、音乐）、打鼾干预（床头抬起）、离床检测（异常告警联动家人/物业）。</p>
+<section id="section-4-3" class="sub-section"><h3 class="sub-title">4.3 智慧卧室核心痛点</h3></section>
+<ol class="report-list ordered">
+<li><strong>睡眠监测数据不准</strong>——手环/手表数据噪声大，床垫/枕头类接触式传感器影响舒适度。</li>
+<li><strong>睡眠分期与干预浅</strong>——多数产品只监测不分期，更谈不上个性化干预。</li>
+<li><strong>多设备联动弱</strong>——床头抬起、窗帘、香薰、加湿器分属不同品牌。</li>
+<li><strong>隐私敏感</strong>——卧室是隐私最高区域，用户对摄像头极度敏感。</li>
+<li><strong>适老化不足</strong>——老人起夜跌倒检测、夜间紧急呼叫仍是难题。</li>
+</ol>
+<section id="section-4-4" class="sub-section"><h3 class="sub-title">4.4 百度智能云机会点与产品切入</h3></section>
+<p><strong>机会 C1：智能床 / 智能床垫厂商（图谱未单列，行业头部如慕思、喜临门、舒华、麒盛科技等）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆·大模型服务及 Agent 开发平台</strong>——把睡眠分期、个性化干预封装为 Agent。</li>
+<li><strong>时序时空数据库 TSDB / 向量数据库 VectorDB</strong>——睡眠时序数据存储与分析。</li>
+<li><strong>EasyDL / BML</strong>——定制睡眠姿态、鼾声识别模型。</li>
+<li><strong>端到端语音语言大模型</strong>——床头语音控制。</li>
+</ul>
+<p><strong>机会 C2：智能空调厂商（格力、美的、海尔、海信、TCL、长虹）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆 Agent</strong>——"睡眠温控 Agent"，根据睡眠分期动态调整温度。</li>
+<li><strong>EasyDL</strong>——识别用户睡眠深浅，自动切换温度曲线。</li>
+<li><strong>AI 修图 / 数字员工-营销内容创作</strong>——卧室场景化营销素材。</li>
+<li><strong>切入方式</strong>：以"AI 助眠温控"切入空调品类，做联合营销。</li>
+</ul>
+<p><strong>机会 C3：智能照明 / 窗帘厂商（欧普、雷士、飞利浦、西蒙、鸿雁、公牛）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>EasyDL / BML + 百度一见视觉智能体平台</strong>——识别起夜/入睡动作，自动柔光。</li>
+<li><strong>百度千帆 Agent</strong>——做"起床/睡眠场景编排"。</li>
+<li><strong>切入方式</strong>：以"睡眠光配方"作为差异化。</li>
+</ul>
+<p><strong>机会 C4：智能音箱 / 中控厂商（图谱内漫步者、音丽士、泊声、绿米、欧瑞博等）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：与 §3.4 B1 类似，叠加"睡眠陪护"垂直智能体。</li>
+<li><strong>切入方式</strong>：与卧室场景联动共创。</li>
+</ul>
+<p><strong>机会 C5：智慧养老 / 居家健康（百度智能云福宝可直接对接，适老家居厂商、社区养老运营商）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度智能云福宝</strong>——直接复用，覆盖 8 类养老场景（衣食住行康养娱伴）。</li>
+<li><strong>百度一见视觉智能体平台 + 见微·多模态视频分析盒 / 见睿·多模态视频分析一体机</strong>——非视觉监护，跌倒/晕厥预警。</li>
+<li><strong>百度千帆 Agent</strong>——紧急呼叫 Agent。</li>
+<li><strong>边缘计算单元 / 磐玉·边缘计算盒</strong>——卧室边缘侧。</li>
+<li><strong>切入方式</strong>：与地方政府民政部门、养老社区运营商联合。</li>
+</ul>
+<section id="section-4-5" class="sub-section"><h3 class="sub-title">4.5 客户机会评分与切入建议</h3></section>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>客户</th>
+<th>D1</th>
+<th>D2</th>
+<th>D3</th>
+<th>D4</th>
+<th>D5</th>
+<th>D6</th>
+<th>总分</th>
+<th>等级</th>
+<th>切入建议</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td>海尔（空调/智慧卧室）</td>
+<td>26</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>93</td>
+<td>S</td>
+<td>智家卧室套件</td>
+</tr>
+<tr class="alt">
+<td>美的（空调/睡眠）</td>
+<td>26</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>93</td>
+<td>S</td>
+<td>AI 助眠温控</td>
+</tr>
+<tr class="">
+<td>格力（空调）</td>
+<td>25</td>
+<td>19</td>
+<td>14</td>
+<td>13</td>
+<td>10</td>
+<td>8</td>
+<td>89</td>
+<td>S</td>
+<td>空调 AI 升级</td>
+</tr>
+<tr class="alt">
+<td>海信（空调）</td>
+<td>24</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>8</td>
+<td>86</td>
+<td>S</td>
+<td>空调 AI 升级</td>
+</tr>
+<tr class="">
+<td>TCL（空调）</td>
+<td>24</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>8</td>
+<td>86</td>
+<td>S</td>
+<td>空调 AI 升级</td>
+</tr>
+<tr class="alt">
+<td>长虹（空调）</td>
+<td>22</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>8</td>
+<td>7</td>
+<td>79</td>
+<td>A</td>
+<td>区域培育</td>
+</tr>
+<tr class="">
+<td>欧普照明</td>
+<td>24</td>
+<td>17</td>
+<td>14</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>84</td>
+<td>S</td>
+<td>助眠光配方</td>
+</tr>
+<tr class="alt">
+<td>飞利浦（照明/HUE）</td>
+<td>23</td>
+<td>18</td>
+<td>14</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>84</td>
+<td>S</td>
+<td>国际品牌，合作谨慎</td>
+</tr>
+<tr class="">
+<td>雷士照明</td>
+<td>23</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>82</td>
+<td>S</td>
+<td>照明 AI</td>
+</tr>
+<tr class="alt">
+<td>公牛（智能开关）</td>
+<td>22</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>81</td>
+<td>S</td>
+<td>开关 + 智能体</td>
+</tr>
+<tr class="">
+<td>鸿雁</td>
+<td>22</td>
+<td>15</td>
+<td>13</td>
+<td>11</td>
+<td>8</td>
+<td>8</td>
+<td>77</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="alt">
+<td>西蒙电气</td>
+<td>22</td>
+<td>16</td>
+<td>13</td>
+<td>11</td>
+<td>8</td>
+<td>8</td>
+<td>78</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="">
+<td>凯迪仕 / 亚太天能 / 必达 / 盼盼（门锁）</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>见 §3.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Top 3 切入建议</strong>：海尔智家、美的、格力——三家空调品类龙头 + 智家/睡眠生态强诉求。</p>
+<hr class="divider">
+<section id="chapter-5" class="chapter"><div class="chapter-num">第 5 章</div><h2 class="chapter-title">5. 智能家居应用场景：智慧厨房</h2></section>
+<section id="section-5-1" class="sub-section"><h3 class="sub-title">5.1 智慧厨房场景概述</h3></section>
+<p>厨房空气污染核心源于烹饪产生的 PM2.5，浓度占比达 99.9%，主要污染物包含油脂混合物及甘油酯类化合物，可引发呼吸道疾病、免疫抑制及皮肤损伤。用户对厨房电器的需求集中在：油烟吸除效能 > 智能控制系统（需求占比 66%）> 清洁维护便利性 > 环境健康管理功能（关注度高达 85%）。智慧厨房通过全屋生态互联构建多层防护体系，实现从环境安全到饮食健康的闭环保障。</p>
+<section id="section-5-2" class="sub-section"><h3 class="sub-title">5.2 主要设备、关键技术与应用模式</h3></section>
+<p><strong>主要设备</strong>：</p>
+<ul class="report-list">
+<li><strong>烟灶消</strong>：智能油烟机、智能灶具、智能洗碗机、智能蒸烤箱、智能净水器——方太、九阳、海尔、美的、格力、TCL、长虹、海信。</li>
+<li><strong>食材管理</strong>：智能冰箱（带摄像头、食材识别）、智能食材柜、智能调料盒。</li>
+<li><strong>安全监测</strong>：智能燃气阀、智能烟感、智能水浸、智能 CO、天然气报警器。</li>
+<li><strong>环境</strong>：智能新风、智能窗户、智能空调。</li>
+<li><strong>厨房小家电</strong>：智能电饭煲、破壁机、料理机——九阳、方太、美的、苏泊尔。</li>
+<li><strong>控制</strong>：智能开关、智能插座、智能中控屏。</li>
+</ul>
+<p><strong>关键技术</strong>：智能感知（PM2.5、CO、燃气、温度）、AI 视觉（食材识别、行为监测）、智能语音（防油污远场）、边缘计算（实时关阀）、物联网关、智能联动。</p>
+<p><strong>应用模式</strong>：烹饪模式（智能菜谱、灶具自动调节）、安全模式（燃气泄漏自动关阀）、环境模式（油烟联动新风、PM2.5 自动开窗）、食材模式（冰箱盘点 + 健康档案推荐）、分屏模式（客厅中控看菜谱）。</p>
+<section id="section-5-3" class="sub-section"><h3 class="sub-title">5.3 智慧厨房核心痛点</h3></section>
+<ol class="report-list ordered">
+<li><strong>油烟与 PM2.5 监测不到位</strong>——传统油烟机只排不测，PM2.5 与甲醛常超标。</li>
+<li><strong>燃气/水浸/火灾安全</strong>——缺乏自动关阀与远程告警。</li>
+<li><strong>食材浪费</strong>——冰箱食材过期、新鲜度无法管理。</li>
+<li><strong>防油污语音交互</strong>——厨房环境对语音模组要求极高（油污、噪音、回声）。</li>
+<li><strong>健康膳食个性化</strong>——慢性病人群、三高人群的膳食推荐仍是空白。</li>
+</ol>
+<section id="section-5-4" class="sub-section"><h3 class="sub-title">5.4 百度智能云机会点与产品切入</h3></section>
+<p><strong>机会 D1：智能冰箱 / 厨电厂商（海尔、美的、海信、TCL、长虹、方太、九阳、格力）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆·大模型服务及 Agent 开发平台 + 智能体（数字员工 / Hogee / 秒哒）</strong>——做"厨房膳食 Agent"。</li>
+<li><strong>百度一见视觉智能体平台</strong>——食材识别、冰箱盘点、过期提醒。</li>
+<li><strong>EasyDL / BML</strong>——定制食材识别模型。</li>
+<li><strong>灵医开放平台</strong>——三高/糖尿病膳食推荐（跨界医疗能力）。</li>
+<li><strong>Hogee 数字员工 / 数字员工-营销内容创作</strong>——菜谱视频内容生产。</li>
+</ul>
+<p><strong>机会 D2：智能燃气 / 安全类（鸿雁、公牛等带智能开关/插座的厂商，以及燃气运营商）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>物联网核心套件 IoT Core</strong>——接入燃气阀、烟感、水浸、CO。</li>
+<li><strong>百度千帆 Agent</strong>——厨房安全 Agent。</li>
+<li><strong>云监控 BCM / 日志服务</strong>——事件告警与运维。</li>
+<li><strong>智能通信 / 短信服务 / 5G 消息服务</strong>——多渠道告警推送。</li>
+<li><strong>号码认证服务 / 号码隐私保护服务</strong>——客服与回访隐私保护。</li>
+</ul>
+<p><strong>机会 D3：油烟机 / 新风 / 净化器厂商（方太、九阳、海尔、美的）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆 + EasyDL</strong>——空气质量预测模型 + 自动调节。</li>
+<li><strong>时序时空数据库 TSDB</strong>——环境数据存储。</li>
+<li><strong>数据可视化 Sugar BI</strong>——环境可视化。</li>
+<li><strong>智能体沙箱</strong>——Agent 安全运行。</li>
+</ul>
+<section id="section-5-5" class="sub-section"><h3 class="sub-title">5.5 客户机会评分与切入建议</h3></section>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>客户</th>
+<th>D1</th>
+<th>D2</th>
+<th>D3</th>
+<th>D4</th>
+<th>D5</th>
+<th>D6</th>
+<th>总分</th>
+<th>等级</th>
+<th>切入建议</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td>海尔（厨电）</td>
+<td>27</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>94</td>
+<td>S</td>
+<td>厨电 AI + 膳食 Agent</td>
+</tr>
+<tr class="alt">
+<td>美的（厨电）</td>
+<td>27</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>94</td>
+<td>S</td>
+<td>厨电 AI + 美居 Agent</td>
+</tr>
+<tr class="">
+<td>方太</td>
+<td>26</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>9</td>
+<td>89</td>
+<td>S</td>
+<td>油烟 AI + 安全</td>
+</tr>
+<tr class="alt">
+<td>九阳</td>
+<td>25</td>
+<td>17</td>
+<td>14</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>85</td>
+<td>S</td>
+<td>小家电 + 膳食</td>
+</tr>
+<tr class="">
+<td>海信（厨电/冰箱）</td>
+<td>25</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>8</td>
+<td>87</td>
+<td>S</td>
+<td>冰箱食材识别</td>
+</tr>
+<tr class="alt">
+<td>TCL（厨电/冰箱）</td>
+<td>24</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>8</td>
+<td>86</td>
+<td>S</td>
+<td>冰箱食材识别</td>
+</tr>
+<tr class="">
+<td>长虹（厨电）</td>
+<td>22</td>
+<td>16</td>
+<td>13</td>
+<td>12</td>
+<td>8</td>
+<td>7</td>
+<td>78</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="alt">
+<td>格力（厨电/小家电）</td>
+<td>25</td>
+<td>19</td>
+<td>14</td>
+<td>13</td>
+<td>10</td>
+<td>8</td>
+<td>89</td>
+<td>S</td>
+<td>全品类 AI</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Top 3 切入建议</strong>：海尔、美的、方太——厨电龙头 + 油烟机龙头 + 中式厨房核心场景。</p>
+<hr class="divider">
+<section id="chapter-6" class="chapter"><div class="chapter-num">第 6 章</div><h2 class="chapter-title">6. 智能家居应用场景：智慧卫浴</h2></section>
+<section id="section-6-1" class="sub-section"><h3 class="sub-title">6.1 智慧卫浴场景概述</h3></section>
+<p>2023 年中国智能坐便器市场规模达 338 亿元，同比增长 6.4%；当前该品类在中国市场的渗透率约为 10%，扩张态势显著（头豹研究院）。智慧卫浴的核心终端是智能马桶，已突破传统清洁功能，集成臀部清洗、恒温座圈、暖风烘干、自动除臭等模块化功能；配合智能淋浴、智能浴缸、智能魔镜、毫米波雷达，构建起以健康管理为核心的全场景卫浴生态。在卫浴空间改造需求中，台盆系统、水电管路、智能坐便器是用户提及率最高的三大升级项——传统水电基础架构正面临智能化终端设备的集成挑战。</p>
+<section id="section-6-2" class="sub-section"><h3 class="sub-title">6.2 主要设备、关键技术与应用模式</h3></section>
+<p><strong>主要设备</strong>：智能马桶、智能浴缸、智能淋浴、智能魔镜、智能浴室柜、智能镜柜、壁挂式 mini 洗衣机、洗地机、毫米波雷达、智能体重秤、智能皮肤检测仪、漏水/水浸传感器、智能除雾镜。</p>
+<p><strong>关键技术</strong>：毫米波雷达（非视觉监护）、水质传感、智能水温水控、AI 算法（个性化用水档案）、紫外线杀菌、紫外线+等离子空气净化、语音/手势多模态交互。</p>
+<p><strong>应用模式</strong>：洗浴模式（预热、智能控温、按摩）、如厕模式（健康检测）、晨间模式（洗漱、护肤、健康数据同步）、夜间模式（柔光起夜）、适老模式（跌倒/晕厥预警）、儿童模式（水温锁、用水时长）。</p>
+<section id="section-6-3" class="sub-section"><h3 class="sub-title">6.3 智慧卫浴核心痛点</h3></section>
+<ol class="report-list ordered">
+<li><strong>传统水电布局与智能终端不匹配</strong>——改造工程量大。</li>
+<li><strong>健康数据采集深度不足</strong>——多数马桶仅做基础体重、体脂，缺少尿检、心率、血压等。</li>
+<li><strong>适老化监护薄弱</strong>——老人跌倒、晕厥发生率高，毫米波雷达普及率低。</li>
+<li><strong>水质安全</strong>——北方水质硬度高、管道老化，对卫浴设备寿命影响大。</li>
+<li><strong>产品标准不统一</strong>——智能马桶、浴缸、淋浴头协议各异，难联动。</li>
+<li><strong>客单价高、决策周期长</strong>——卫浴改造一次性投入大。</li>
+</ol>
+<section id="section-6-4" class="sub-section"><h3 class="sub-title">6.4 百度智能云机会点与产品切入</h3></section>
+<p><strong>机会 E1：智能马桶 / 智能卫浴厂商（箭牌卫浴、九牧、恒洁、惠达）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度一见视觉智能体平台 + 见微·多模态视频分析盒 / 见睿·多模态视频分析一体机</strong>——非视觉跌倒/晕厥预警。</li>
+<li><strong>EasyDL / BML</strong>——健康指标识别模型（尿液检测条读数、皮肤状态）。</li>
+<li><strong>百度千帆 Agent</strong>——卫浴健康 Agent。</li>
+<li><strong>灵医开放平台</strong>——与健康档案打通。</li>
+<li><strong>端到端语音语言大模型</strong>——卫生间语音（防潮防回声）。</li>
+<li><strong>边缘计算单元 / 磐玉·边缘计算盒</strong>——本地实时检测。</li>
+<li><strong>切入方式</strong>：以"非视觉监护 + 健康管理"为差异化卖点，绑定 1–2 家头部做样板。</li>
+</ul>
+<p><strong>机会 E2：智能魔镜厂商（行业内多家中小厂商，与地产/家装/卫浴渠道合作）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆 + 数字员工 / Hogee</strong>——卫浴数字人管家。</li>
+<li><strong>EasyDL</strong>——肤质/体重识别模型。</li>
+<li><strong>百度一镜数字人</strong>——魔镜数字人。</li>
+<li><strong>百度一见视觉智能体平台</strong>——行为识别。</li>
+<li><strong>切入方式</strong>：以"魔镜 Agent"切入，与魔镜 ODM 厂商合作。</li>
+</ul>
+<p><strong>机会 E3：地暖 / 浴霸 / 五金厂商（公牛、雷士、鸿雁、奥普、欧普等）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>物联网核心套件 IoT Core</strong>——云上接入。</li>
+<li><strong>百度千帆 Agent</strong>——卫浴场景编排。</li>
+<li><strong>EasyDL</strong>——浴霸自动感应。</li>
+<li><strong>切入方式</strong>：以"卫浴场景 AI 包"组合销售。</li>
+</ul>
+<p><strong>机会 E4：地产 / 家装渠道（与 §2 全屋智能的地产客户共享机会）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：见 §2.4 A2/A3。</li>
+<li><strong>切入方式</strong>：以"卫浴空间智能化升级包"作为精装升级点。</li>
+</ul>
+<section id="section-6-5" class="sub-section"><h3 class="sub-title">6.5 客户机会评分与切入建议</h3></section>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>客户</th>
+<th>D1</th>
+<th>D2</th>
+<th>D3</th>
+<th>D4</th>
+<th>D5</th>
+<th>D6</th>
+<th>总分</th>
+<th>等级</th>
+<th>切入建议</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td>箭牌卫浴</td>
+<td>26</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>9</td>
+<td>89</td>
+<td>S</td>
+<td>卫浴 AI 升级</td>
+</tr>
+<tr class="alt">
+<td>九牧</td>
+<td>26</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>9</td>
+<td>89</td>
+<td>S</td>
+<td>卫浴 AI 升级</td>
+</tr>
+<tr class="">
+<td>恒洁</td>
+<td>25</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>9</td>
+<td>85</td>
+<td>S</td>
+<td>卫浴 AI 升级</td>
+</tr>
+<tr class="alt">
+<td>惠达</td>
+<td>24</td>
+<td>17</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>83</td>
+<td>S</td>
+<td>卫浴 AI 升级</td>
+</tr>
+<tr class="">
+<td>海尔（卫浴）</td>
+<td>26</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>93</td>
+<td>S</td>
+<td>智家卫浴套件</td>
+</tr>
+<tr class="alt">
+<td>美的（卫浴/小家电）</td>
+<td>25</td>
+<td>19</td>
+<td>14</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>91</td>
+<td>S</td>
+<td>美的卫浴 AI</td>
+</tr>
+<tr class="">
+<td>公牛（卫浴电气）</td>
+<td>23</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>8</td>
+<td>85</td>
+<td>S</td>
+<td>开关/插座 + 智能体</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Top 3 切入建议</strong>：箭牌卫浴、九牧、海尔（卫浴套件）——卫浴头部 + 智家生态。</p>
+<hr class="divider">
+<section id="chapter-7" class="chapter"><div class="chapter-num">第 7 章</div><h2 class="chapter-title">7. 智能家居应用场景：智慧阳台</h2></section>
+<section id="section-7-1" class="sub-section"><h3 class="sub-title">7.1 智慧阳台场景概述</h3></section>
+<p>智慧阳台作为智能家居的新兴分支，通过整合物联网、人工智能与自动化技术，实现对传统阳台空间的革命性升级——将洗衣晾晒、绿植养护、休闲娱乐、储物、宠物等场景进行智能化融合。海尔智家等头部企业推出的定制化方案，已衍生出 37 种细分场景。</p>
+<section id="section-7-2" class="sub-section"><h3 class="sub-title">7.2 主要设备、关键技术与应用模式</h3></section>
+<p><strong>主要设备</strong>：智能洗衣机、智能烘干机、智能晾衣架、智能花架、智能鱼缸、智能宠物喂食器、智能猫窝、智能跑步机、智能投影、智能音箱、智能收纳柜、智能窗户、智能遮阳、智能净水。</p>
+<p><strong>关键技术</strong>：环境监测（紫外线、温湿度、风速、雨量）、AI 视觉（衣物材质识别、植物病虫害识别、宠物行为识别）、语音/手势交互、自动化场景编排。</p>
+<p><strong>应用模式</strong>：洗护模式（衣物分类、洗衣机 + 晾衣架联动）、休闲模式（投影 + 音箱 + 灯光）、动植物模式（智能浇水/喂食/补光）、安全模式（风雨传感器自动关窗）、储物模式（AR 空间规划）。</p>
+<section id="section-7-3" class="sub-section"><h3 class="sub-title">7.3 智慧阳台核心痛点</h3></section>
+<ol class="report-list ordered">
+<li><strong>洗衣机与晾衣架割裂</strong>——分属不同品牌，无法自动联动。</li>
+<li><strong>绿植养护门槛高</strong>——浇水/补光频率难掌握。</li>
+<li><strong>宠物照料</strong>——出差场景下的自动喂食/健康监测。</li>
+<li><strong>天气应对</strong>——风雨传感器普及率低，户外阳台易进水。</li>
+<li><strong>空间利用</strong>——小户型阳台的多功能需求难以满足。</li>
+<li><strong>场景化方案稀缺</strong>——单一设备易买，组合方案难配。</li>
+</ol>
+<section id="section-7-4" class="sub-section"><h3 class="sub-title">7.4 百度智能云机会点与产品切入</h3></section>
+<p><strong>机会 F1：智能晾衣架厂商（晾霸、好太太、好易点、欧兰特）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>物联网核心套件 IoT Core / 度家-AIOT 语音平台</strong>——云上接入与语音接入。</li>
+<li><strong>百度千帆 Agent</strong>——洗护 Agent（联动洗衣机、晾衣架、烘干机、天气预报）。</li>
+<li><strong>EasyDL</strong>——衣物材质/重量识别。</li>
+<li><strong>时序时空数据库 TSDB</strong>——天气/环境数据。</li>
+<li><strong>智能通信 / 短信服务</strong>——异常告警。</li>
+</ul>
+<p><strong>机会 F2：智能洗衣机厂商（海尔、美的、TCL、海信、小天鹅等）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>百度千帆 Agent + 千帆大模型一体机</strong>——洗涤 Agent。</li>
+<li><strong>百度一见视觉智能体平台</strong>——衣物材质识别。</li>
+<li><strong>EasyDL / BML</strong>——定制识别模型。</li>
+<li><strong>数据可视化 Sugar BI</strong>——能耗与使用分析。</li>
+</ul>
+<p><strong>机会 F3：智能花架 / 智能宠物厂商（行业内中小厂商，与图谱厂商合作）</strong></p>
+<ul class="report-list">
+<li><strong>核心产品组合</strong>：</li>
+<li><strong>EasyDL / BML</strong>——植物病虫害、宠物行为识别。</li>
+<li><strong>百度千帆 Agent</strong>——养护 Agent。</li>
+<li><strong>数字员工-营销内容创作</strong>——品牌内容。</li>
+</ul>
+<p><strong>机会 F4：智能跑步机 / 智能投影 / 智能音箱（极米、坚果投影、漫步者等）</strong></p>
+<ul class="report-list">
+<li>与 §3 智慧客厅客户重叠，叠加"阳台场景"做产品增量。</li>
+</ul>
+<p><strong>机会 F5：地产 / 家装渠道（与 §2 全屋智能共享）</strong></p>
+<ul class="report-list">
+<li>以"阳台场景智能化升级包"作为精装升级点。</li>
+</ul>
+<section id="section-7-5" class="sub-section"><h3 class="sub-title">7.5 客户机会评分与切入建议</h3></section>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>客户</th>
+<th>D1</th>
+<th>D2</th>
+<th>D3</th>
+<th>D4</th>
+<th>D5</th>
+<th>D6</th>
+<th>总分</th>
+<th>等级</th>
+<th>切入建议</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td>晾霸</td>
+<td>25</td>
+<td>15</td>
+<td>13</td>
+<td>11</td>
+<td>8</td>
+<td>8</td>
+<td>80</td>
+<td>S</td>
+<td>晾衣 AI 包</td>
+</tr>
+<tr class="alt">
+<td>好太太</td>
+<td>25</td>
+<td>16</td>
+<td>13</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>83</td>
+<td>S</td>
+<td>晾衣 + 阳台</td>
+</tr>
+<tr class="">
+<td>好易点</td>
+<td>23</td>
+<td>14</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>7</td>
+<td>75</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="alt">
+<td>欧兰特</td>
+<td>23</td>
+<td>14</td>
+<td>12</td>
+<td>11</td>
+<td>8</td>
+<td>7</td>
+<td>75</td>
+<td>A</td>
+<td>培育</td>
+</tr>
+<tr class="">
+<td>海尔（智家阳台套件）</td>
+<td>27</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>94</td>
+<td>S</td>
+<td>全场景套件</td>
+</tr>
+<tr class="alt">
+<td>美的（洗衣机）</td>
+<td>26</td>
+<td>19</td>
+<td>15</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td>93</td>
+<td>S</td>
+<td>洗涤 Agent</td>
+</tr>
+<tr class="">
+<td>TCL（洗衣机）</td>
+<td>24</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td>8</td>
+<td>86</td>
+<td>S</td>
+<td>洗涤 AI</td>
+</tr>
+<tr class="alt">
+<td>海信（洗衣机）</td>
+<td>23</td>
+<td>17</td>
+<td>14</td>
+<td>12</td>
+<td>9</td>
+<td>8</td>
+<td>83</td>
+<td>S</td>
+<td>洗涤 AI</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Top 3 切入建议</strong>：海尔智家、美的、好太太——阳台头部 + 智家生态 + 晾衣架龙头。</p>
+<hr class="divider">
+<section id="chapter-8" class="chapter"><div class="chapter-num">第 8 章</div><h2 class="chapter-title">8. 百度智能云智能家居行业销售策略总结</h2></section>
+<section id="section-8-1" class="sub-section"><h3 class="sub-title">8.1 场景机会综合评估</h3></section>
+<p>将 6 个场景（2–7 章）按"市场规模 × 客户集中度 × 百度能力契合度 × 落地可行性"做综合评估（满分 100 分，结合上文数据与销售判断打分）：</p>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>场景</th>
+<th>市场规模</th>
+<th>客户集中度</th>
+<th>百度能力契合度</th>
+<th>落地可行性</th>
+<th>综合分</th>
+<th>优先级</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td>全屋智能（场景 2）</td>
+<td>2,224 亿+</td>
+<td>高（地产 + 集成商）</td>
+<td>极高</td>
+<td>中（决策周期长）</td>
+<td>86</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr class="alt">
+<td>智慧客厅（场景 3）</td>
+<td>占家居 30%+</td>
+<td>高（电视/音箱/门锁/监控）</td>
+<td>极高</td>
+<td>高</td>
+<td>90</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr class="">
+<td>智慧厨房（场景 5）</td>
+<td>占家居 18%</td>
+<td>高（白电 + 厨电）</td>
+<td>高</td>
+<td>高</td>
+<td>84</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr class="alt">
+<td>智慧卧室（场景 4）</td>
+<td>占家居 15%</td>
+<td>高（空调 + 床垫 + 照明）</td>
+<td>高（适老 Agent）</td>
+<td>高</td>
+<td>82</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr class="">
+<td>智慧卫浴（场景 6）</td>
+<td>智能马桶 338 亿 + 升级</td>
+<td>中（4 家头部 + 智能家电）</td>
+<td>高（毫米波雷达）</td>
+<td>中（标准未统一）</td>
+<td>76</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr class="alt">
+<td>智慧阳台（场景 7）</td>
+<td>占家居 8%（新兴）</td>
+<td>中（晾衣架 + 智能家电）</td>
+<td>中</td>
+<td>高</td>
+<td>70</td>
+<td><strong>P2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：客厅 / 全屋 / 厨房为三大 P0 战场；卧室、卫浴 P1；阳台 P2（增量场景）。</p>
+<section id="section-8-2" class="sub-section"><h3 class="sub-title">8.2 重点客户评分与分层</h3></section>
+<p><strong>Top 20 战略客户清单（S 级 ≥ 80 分）</strong>（合并 2–7 章结果）：</p>
+<div class="table-wrap"><table class="report-table">
+<thead><tr>
+<th>排名</th>
+<th>客户</th>
+<th>总分</th>
+<th>行业</th>
+<th>主要切入场景</th>
+<th>主要百度产品</th>
+</tr></thead>
+<tbody>
+<tr class="">
+<td>1</td>
+<td>海尔智家</td>
+<td>94</td>
+<td>家电 + 全屋</td>
+<td>全屋/客厅/厨房/卫浴/阳台</td>
+<td>千帆 Agent、IoT Core、百度一见、福宝、专有云</td>
+</tr>
+<tr class="alt">
+<td>2</td>
+<td>美的（全屋智能线）</td>
+<td>94</td>
+<td>家电 + 全屋</td>
+<td>全屋/客厅/厨房/卫浴/阳台</td>
+<td>同上，叠加美居 App</td>
+</tr>
+<tr class="">
+<td>3</td>
+<td>小米（全屋智能线）</td>
+<td>89</td>
+<td>科技生态</td>
+<td>全屋/客厅</td>
+<td>谨慎合作，主供 AI 增量</td>
+</tr>
+<tr class="alt">
+<td>4</td>
+<td>华为（全屋智能线）</td>
+<td>88</td>
+<td>科技生态</td>
+<td>全屋/客厅</td>
+<td>谨慎合作，主供鸿蒙外延</td>
+</tr>
+<tr class="">
+<td>5</td>
+<td>招商蛇口</td>
+<td>88</td>
+<td>地产</td>
+<td>全屋精装</td>
+<td>全屋中台 + AI 社区</td>
+</tr>
+<tr class="alt">
+<td>6</td>
+<td>龙湖集团</td>
+<td>88</td>
+<td>地产</td>
+<td>全屋精装</td>
+<td>千丁社区联动</td>
+</tr>
+<tr class="">
+<td>7</td>
+<td>华润置地</td>
+<td>87</td>
+<td>地产</td>
+<td>全屋精装</td>
+<td>智慧社区 + 适老</td>
+</tr>
+<tr class="alt">
+<td>8</td>
+<td>保利发展</td>
+<td>85</td>
+<td>地产</td>
+<td>全屋精装</td>
+<td>央企集采</td>
+</tr>
+<tr class="">
+<td>9</td>
+<td>绿城中国</td>
+<td>85</td>
+<td>地产</td>
+<td>高端楼盘</td>
+<td>高端定制全屋</td>
+</tr>
+<tr class="alt">
+<td>10</td>
+<td>海信</td>
+<td>90</td>
+<td>白电 + 厨电</td>
+<td>客厅/厨房/卧室</td>
+<td>千帆 Agent、智能体</td>
+</tr>
+<tr class="">
+<td>11</td>
+<td>TCL</td>
+<td>90</td>
+<td>白电 + 电视</td>
+<td>客厅/厨房/卧室</td>
+<td>千帆 Agent、内容</td>
+</tr>
+<tr class="alt">
+<td>12</td>
+<td>格力</td>
+<td>89</td>
+<td>白电 + 厨电</td>
+<td>客厅/厨房</td>
+<td>AI 升级套餐</td>
+</tr>
+<tr class="">
+<td>13</td>
+<td>方太</td>
+<td>89</td>
+<td>厨电</td>
+<td>厨房</td>
+<td>油烟 AI + 安全 Agent</td>
+</tr>
+<tr class="alt">
+<td>14</td>
+<td>凯迪仕</td>
+<td>85</td>
+<td>智能门锁</td>
+<td>客厅</td>
+<td>人脸 + 私有化</td>
+</tr>
+<tr class="">
+<td>15</td>
+<td>海康威视</td>
+<td>92</td>
+<td>安防监控</td>
+<td>全屋/客厅</td>
+<td>视觉 AI + 一见</td>
+</tr>
+<tr class="alt">
+<td>16</td>
+<td>大华股份</td>
+<td>92</td>
+<td>安防监控</td>
+<td>全屋/客厅</td>
+<td>视觉 AI + 一见</td>
+</tr>
+<tr class="">
+<td>17</td>
+<td>绿米 Aqara</td>
+<td>86</td>
+<td>全屋智能</td>
+<td>全屋</td>
+<td>AIoT + Agent</td>
+</tr>
+<tr class="alt">
+<td>18</td>
+<td>欧瑞博</td>
+<td>85</td>
+<td>全屋智能</td>
+<td>全屋</td>
+<td>中屏 + Agent</td>
+</tr>
+<tr class="">
+<td>19</td>
+<td>九牧</td>
+<td>89</td>
+<td>卫浴</td>
+<td>卫浴</td>
+<td>毫米波 + 健康 Agent</td>
+</tr>
+<tr class="alt">
+<td>20</td>
+<td>箭牌卫浴</td>
+<td>89</td>
+<td>卫浴</td>
+<td>卫浴</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A 级客户（70–79）</strong>：极米、坚果投影、漫步者、海尔（电视线）、美的（电视线）、长虹、欧普照明、飞利浦、雷士照明、公牛、好太太、晾霸、萤石、宇视科技、天地伟业、视贝、LifeSmart 云起、恒洁、惠达、摩根智能、控客、亚太天能、必达、盼盼、英飞拓、海信（厨电/洗衣机）、TCL（厨电/洗衣机）——共 25 家以上。</p>
+<p><strong>B/C 级客户</strong>：以区域 KA 持续培育为主。</p>
+<section id="section-8-3" class="sub-section"><h3 class="sub-title">8.3 百度智能云重点解决方案</h3></section>
+<p>围绕上述客户与场景，构建 7 大解决方案包（所有产品严格对应《百度智能云产品大全》）：</p>
+<p><strong>方案包 1：千帆全屋智能 Agent 中台</strong></p>
+<ul class="report-list">
+<li>千帆·大模型服务及 Agent 开发平台 + 智能体沙箱 + 微服务引擎 + API 网关 + AI 原生网关</li>
+<li>适用：全屋智能方案商、地产精装、家装平台</li>
+</ul>
+<p><strong>方案包 2：一见视觉 AI 安防升级包</strong></p>
+<ul class="report-list">
+<li>百度一见视觉智能体平台 + 视觉应用 + 技能开发 + 见微·多模态视频分析盒 + 见睿·多模态视频分析一体机</li>
+<li>适用：智能门锁、摄像头、安防监控、家电厂商</li>
+</ul>
+<p><strong>方案包 3：度家 IoT 接入 + 语音 AI 升级包</strong></p>
+<ul class="report-list">
+<li>度家-AIOT 语音平台 + 物联网核心套件 IoT Core + 天工边云融合物联网平台 + 端到端语音语言大模型 + 大模型语音合成 + 大模型声音复刻 + 短/实时语音识别</li>
+<li>适用：智能控制、智能家电、智能影音、智能晾晒、智能卫浴</li>
+</ul>
+<p><strong>方案包 4：百度智能云福宝·适老看护方案包</strong></p>
+<ul class="report-list">
+<li>百度智能云福宝 + 百度一见（毫米波雷达监护）+ 边缘计算单元 / 磐玉·边缘计算盒 + 灵医开放平台 + EasyDL</li>
+<li>适用：地产养老社区、家装适老改造、保险/养老机构</li>
+</ul>
+<p><strong>方案包 5：百度一镜 + Hogee·家居营销方案包</strong></p>
+<ul class="report-list">
+<li>百度一镜数字人 + Hogee 数字员工 + 数字员工-营销内容创作 + 数字员工-组件开放平台 + 客悦智能客服 + 客悦智能外呼 + 客悦对话洞察 + 智能搜推 + 5G 消息服务 + 短信服务 + 智能门户</li>
+<li>适用：品牌官网、电商平台、家居家装卖场、家电卖场、家装/装企门店</li>
+</ul>
+<p><strong>方案包 6：智能合规与安全方案包</strong></p>
+<ul class="report-list">
+<li>云安全中心 + Web 应用防火墙 + DDoS 防护 + Agent 安全中心 + AI 安全护栏 + 大模型安全评测平台 + 数据保险箱 + 史宾格 + 密钥管理 KMS + 智能合规平台 + 智能可信数据空间 + 终端与车安全服务平台 + 应用加固与安全检测 + 司南 AI 审核 + 等保合规咨询</li>
+<li>适用：地产精装、智能门锁、摄像头厂商、海外业务</li>
+</ul>
+<p><strong>方案包 7：私有化交付方案包</strong></p>
+<ul class="report-list">
+<li>专有云 ABC Stack + 百度百舸·AI Stack + 百度天池超节点 + 百舸一体机 + 千帆大模型一体机 + 广目混合云管理平台 + 百度 Linux 服务器操作系统 + 数据流转平台 + 云迁移中心</li>
+<li>适用：有私有化诉求的中大型客户（家电头部、地产央企、政企客户）</li>
+</ul>
+<section id="section-8-4" class="sub-section"><h3 class="sub-title">8.4 客户拓展与项目推进路径</h3></section>
+<p><strong>三阶段推进（参考行业典型 18 个月节奏）</strong>：</p>
+<p><strong>阶段 1：0–3 个月——打样板、抢心智</strong></p>
+<ul class="report-list">
+<li>目标：拿下 1–2 个 S 级样板客户（如海尔智家厨房/卧室、美的卧室、海康威视视觉 AI、招商蛇口全屋精装）。</li>
+<li>打法：高层拜访 + 联合实验室 + PoC 试点（千帆 Agent + IoT Core + 一见 + 福宝 4 件套）。</li>
+<li>配套：提供专属客户成功团队 + 定制化私有部署支持。</li>
+</ul>
+<p><strong>阶段 2：4–9 个月——批量复制、扩场景</strong></p>
+<ul class="report-list">
+<li>目标：从 1 个客户 1 个场景扩展到 1 个客户 N 个场景；从家电向卫浴/晾晒扩展；从地产向物业/家装扩展。</li>
+<li>打法：组建"客户 × 场景 × 产品"虚拟团队；季度业务回顾；行业沙龙（智能家居 Agent 论坛）。</li>
+<li>配套：销售线索共享、SDR 团队、行业解决方案白皮书。</li>
+</ul>
+<p><strong>阶段 3：10–18 个月——行业平台化、生态化</strong></p>
+<ul class="report-list">
+<li>目标：联合 5–8 家头部客户发布"全屋智能 Agent 行业标准 / 蓝皮书"；做行业 SaaS（智能家居 Agent 平台）订阅模式。</li>
+<li>打法：参与 GB/T 46505 系列国标推广；与涂鸦智能、Aqara、欧瑞博等中立方案商做生态对接；与海尔智家、美的等联合发布行业解决方案。</li>
+<li>配套：行业生态合作伙伴计划 + 营销基金 + 联合营销。</li>
+</ul>
+<section id="section-8-5" class="sub-section"><h3 class="sub-title">8.5 关键风险与产品边界</h3></section>
+<p><strong>1. 与华为、小米自研生态的竞争边界</strong>——华为 HarmonyOS、小米米家、阿里 AliGenie 均在打造自有 IoT + AI 闭环。百度智能云应规避与其正面竞争 OS / 协议层，聚焦"AI 大模型 + Agent + 私有化算力 + 安全合规"等差异化能力，做"被集成"而非"主替代"。</p>
+<p><strong>2. 大客户私有化与公有云收入的平衡</strong>——海尔智家、美的、海康等大客户普遍要求私有化/混合云，公有云收入贡献有限；需配套"专有云 ABC Stack + 千帆大模型一体机 + 百舸一体机"打包销售，硬件采购与运营服务并行。</p>
+<p><strong>3. 数据安全与隐私的合规风险</strong>——智能家居涉及大量家庭视频、健康数据。需以"Agent 安全中心 + AI 安全护栏 + 数据保险箱 + 智能可信数据空间 + 智能合规平台 + 等保合规咨询"形成合规包，避免单一产品裸卖。</p>
+<p><strong>4. 国标切换期的产品节奏风险</strong>——2026 年 3 月 1 日 GB/T 46455 系列国标实施，所有智能家居云平台需做互联互通适配。需提前与千帆 IoT Core 团队对接国标适配，把"国标兼容"作为关键卖点。</p>
+<p><strong>5. 行业价格战与利润压缩风险</strong>——2024 年起，行业价格战加剧，CR5 集中度达 62%，中小客户利润空间被压缩。需聚焦 S/A 级客户，避免在 B/C 级客户投入过多资源。</p>
+<p><strong>6. 跨部门协同风险</strong>——智能家居销售需联动云销售、AI 产品、IoT 产品、安全产品、解决方案、生态合作等多团队；建议设立"智能家居行业线"虚拟组织，明确 Owner。</p>
+<hr class="divider">
+<section id="chapter-9" class="chapter"><div class="chapter-num">第 9 章</div><h2 class="chapter-title">9. 参考资料</h2></section>
+<p><strong>原始资料</strong>：</p>
+<ol class="report-list ordered">
+<li>头豹研究院《2025 年中国智能家居产业链洞察：从芯片到场景，生态协同与无感交互引领产业升级》（2025/06）— 用户提供 PDF</li>
+<li>《百度智能云产品大全（2026-08-26）》— 用户提供 Excel（含人工智能、云计算、应用产品三大类目）</li>
+<li>《智能家居产业图谱企业分类表》— 用户提供 Excel（含分类汇总、企业明细、识别说明）</li>
+</ol>
+<p><strong>补充行业数据来源</strong>：</p>
+<ol class="report-list ordered">
+<li>中国报告大厅《2025-2030 年中国智能家居行业发展趋势及竞争策略研究报告》— https://cht.chinabgao.com/info/1296288.html</li>
+<li>前瞻产业研究院《2025 年中国智能家居及全屋智能行业发展情况》— https://bg.qianzhan.com/report/detail/300/251224-96b09511.html</li>
+<li>IDC 中国全屋智能市场出货量报告（2024 年同比 +26.5%）</li>
+<li>工信部消费品工业司、中国家用电器研究院 2024 年智能单品家庭渗透率数据</li>
+<li>工信部《智慧家庭综合标准化体系建设指南（2024 版）》征求意见稿（2024 年 11 月）— https://www.c114.com.cn/news/16/a1278723.html</li>
+<li>工信部跨平台互通行业标准 YD/T 4657-2024《移动互联网+智能家居系统 跨平台接入认证技术要求》（2024 年 7 月 1 日实施）— https://www.cww.net.cn/article?id=589158</li>
+<li>GB/T 46455-2025《智能家居互联互通标准》及配套 4 项国标（2025 年 12 月 4 日发布，2026 年 3 月 1 日实施）— https://www.samr.gov.cn/bzjss/bzjd/art/2025/art_3b35307d19e74a0bb57310815c961cc8.html</li>
+<li>YD/T 6477/6478/6479-2025 三项家庭安防监控标准（2025 年 11 月 1 日实施）— http://seiot.com.cn/detail/23647.htm</li>
+<li>第一财经《2023 年中国智能坐便器市场规模达 338 亿元，同比增长 6.4%》（头豹研究院引用）</li>
+<li>天眼查、IT 桔子《中国智能家居产业投资情况》— 头豹研究院引用</li>
+</ol>
+  </div>
+  
+<footer class="report-footer">
+  <div>本报告基于头豹研究院《2025 年中国智能家居产业链洞察》、百度智能云产品大全（2026-08-26）、智能家居产业图谱企业分类表整理</div>
+  <div class="footer-meta">© 2026 孙智骏 · 仅供内部销售参考使用</div>
+</footer>
+
+</main>
+<script>
+// 进度条
+const fill = document.getElementById('progressFill');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  fill.style.width = (h > 0 ? (window.scrollY / h * 100) : 0) + '%';
+});
+
+// 主题切换
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  else document.documentElement.removeAttribute('data-theme');
+  try { localStorage.setItem('theme', next); } catch(e) {}
+}
+// 读取偏好
+try {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch(e) {}
+
+// 侧边栏高亮当前章节
+const navLinks = document.querySelectorAll('.nav-list a');
+const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function syncNav() {
+  const y = window.scrollY + 120;
+  let activeIdx = -1;
+  for (let i = 0; i < sections.length; i++) {
+    if (sections[i].offsetTop <= y) activeIdx = i;
+  }
+  navLinks.forEach(a => a.style.background = '');
+  navLinks.forEach(a => a.style.color = '');
+  navLinks.forEach(a => a.style.borderLeftColor = '');
+  if (activeIdx >= 0) {
+    const a = navLinks[activeIdx];
+    a.style.background = 'var(--color-primary-soft)';
+    a.style.color = 'var(--color-primary)';
+    a.style.borderLeftColor = 'var(--color-primary)';
+  }
+}
+window.addEventListener('scroll', syncNav);
+syncNav();
+</script>
+</body>
+</html>
